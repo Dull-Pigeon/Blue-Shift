@@ -1,6 +1,6 @@
 # Blue Shift design guidelines
 
-[Overview](README.md) · [Tokens](tokens.json) · [Color](#color-system) · [Type](#typography) · [Layout](#layout-and-spacing) · [Interaction](#components-and-interaction) · [Evidence](#images-and-technical-presentation) · [Cross-media use](#cross-media-application)
+[Overview](README.md) · [Motion](MOTION.md) · [Tokens](tokens.json) · [Color](#color-system) · [Type](#typography) · [Layout](#layout-and-spacing) · [Interaction](#components-and-interaction) · [Evidence](#images-and-technical-presentation) · [Cross-media use](#cross-media-application)
 
 Blue Shift gives technical work two reading distances. Across a page, a condensed title, an italic counterpoint and a large image establish the subject. Up close, the reader can follow a label to a parameter, compare two results or inspect a connection in a graph. The composition has to work at both distances.
 
@@ -168,17 +168,15 @@ The homepage introduction uses a 35ch measure on wide screens. About uses up to 
 | Technical diagrams | Proposed | Start with the system boundary and one reading direction. Draw essential paths in Ink on Paper. Use Accent to trace one relationship and an explicit key to distinguish line meanings. Keep dimension labels beside their witness lines with units. |
 | Technical documentation and PDF | Proposed | Use the serif hierarchy for sections, sans serif for procedures and aligned values for settings. Keep figures with their captions across page breaks. Check at final print size and in grayscale. |
 | Presentation slides | Proposed | Put a short claim on one edge and the evidence on the other. Move the detailed graph to its own slide when it becomes illegible from the back of the room. |
-| Technical Breakdown videos | Proposed | Establish the end result, isolate the relevant control, then return to the same view to show the consequence. Check annotations on the brightest and darkest frames. |
-| Motion graphics | Proposed | Use typography and a single changing emphasis to guide the eye. Leave the subject still while a label needs to be read. |
+| Technical demonstrations and motion graphics | Established | Carry the visual hierarchy through time. [Choose a treatment](MOTION.md#choose-a-treatment) for the subject, change of view or comparison. |
+| Building System T1 video | Application-specific | [Match + Wave and Spiral E](MOTION.md#selected-references) demonstrate spatial continuity, caption timing and assembly pacing. |
+| New motion treatments | Proposed | Test [experimental variants](MOTION.md#experiments) in the intended medium before adoption. |
 
-### Proposed video and motion treatments
+### From composition to motion
 
-- **Title cards and lower thirds.** Try a short condensed subject with a single italic qualifier. Reduce the lower third to a component name and its function. Use a bounded Ink field with Paper type over unpredictable footage. Keep the subject and subtitles clear.
-- **Annotations and dimensions.** Attach a leader to a stable feature. End dimension lines at real boundaries. Keep units alongside tabular values and mark the exact setting that changes. Highlight one component at a time, leaving neighboring parts visible for orientation.
-- **Comparisons.** Align the camera and timing for before and after. Keep labels persistent and show the input beside the result. If the sources differ in framing or conditions, label the two views individually and avoid implying a controlled test.
-- **Motion hierarchy.** Try a camera move to establish location, a pause for inspection, then a diagram transition anchored to the same component. Let a parameter update precede its visible effect. Test hold time at playback speed and provide a legible still when needed.
+On a page, a shared edge aligns an image with its explanation. Across a cut, a recognizable outline lets the viewer find the same part again. The Ink field and Sky contour in [Wave](MOTION.md#wave) give the caption a stable reading position as the image changes. Its curve identifies the lower third and separates the layers.
 
-All video transitions, durations and easing choices remain **Proposed** until reviewed in an actual production. The web timings above document browser behavior only.
+Use [MOTION.md](MOTION.md) for video components, annotations and review. The [web interaction timings](#components-and-interaction) describe browser behavior only.
 
 ## Usage examples
 

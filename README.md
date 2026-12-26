@@ -11,6 +11,7 @@ The reference typefaces are **Anton** for display, **Source Serif 4** for editor
 | Question | Reference |
 | --- | --- |
 | What should lead, how should it read, and what can change? | The [guidelines](GUIDELINES.md) cover visual decisions, measured contrast, examples and adaptations. |
+| How should a viewer follow a change? | The [motion guidelines](MOTION.md) cover Wave lower thirds, flat color transitions, Match, direct cuts and review at playback speed. |
 | Which values can a tool or agent reuse? | The [token file](tokens.json) records the palette, semantic roles and scoped parameters in plain JSON. |
 | What does the website actually render? | [Shared templates](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs), [base styles](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/styles.css), [Blue Shift styles](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home.css), [Kinetica](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/kinetica.css), [Notes](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/notes.css) and [About](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/about.css) define the cascade. |
 
@@ -18,7 +19,9 @@ The reference typefaces are **Anton** for display, **Source Serif 4** for editor
 
 **Applied today** — The Technical Art Portfolio shares one web implementation across the homepage, Kinetica Case Study, Development Notes, authorship statement and 404 page. The Project Confluence Building Configurator adapts the identity to a dense editing workspace.
 
-**Proposed extensions** — Technical Breakdown, Motion Graphics, Technical Diagrams, Presentation Slides, Technical Documentation and additional Development Tools. Existing diagrams and downloads provide examples of content. Each new medium still needs its own review.
+**Motion design** — [MOTION.md](MOTION.md) is the definitive guide for video and motion graphics. The approved principles apply across projects. [Match + Wave and Spiral E](MOTION.md#selected-references) document the first video application in Project Confluence's Building System T1. The complete film still awaits final review.
+
+**Proposed extensions** — Technical diagram systems, presentation slides, technical documentation and additional development tools still need review in their intended medium. [Motion experiments](MOTION.md#experiments) remain proposals.
 
 The identity governs the presentation around the work. The game world's art direction, architecture, environmental palette and fictional brands belong to their respective projects. A warm render or a multicolored graph can sit intact on a Blue Shift page.
 
@@ -29,7 +32,7 @@ The Portfolio owns its templates, styles, fonts, media and build. The Building C
 1. Identify the main task and the evidence it needs. Choose the first thing a viewer should see, the explanation that follows and the action they can take.
 2. Read the relevant section of the guidelines. **Established** applies across projects. **Application-specific** describes an implementation in context. **Proposed** needs a trial and approval in the target medium.
 3. For tooling, read a local copy of [tokens.json](tokens.json) or retrieve the [raw JSON](https://raw.githubusercontent.com/Dull-Pigeon/Blue-Shift/main/tokens.json) during setup. Keep runtime styles local. Parse the tokens with a standard JSON reader. Resolve each `established.color.roles` value by key in `established.color.primitives`. For example, `textPrimary` resolves to `ink`, then `#11253F`. Start with `established.typefaces` for the family names. The Portfolio's `typography.families` and `typography.webFonts` map the same roles to CSS stacks and local files. Resolve the recorded font paths from the [Portfolio Dist directory](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/main/Dist). Preserve CSS units and responsive expressions when implementing for the web.
-4. Map the roles to local styles. Borrow from `applicationSpecific.portfolio` or `applicationSpecific.buildingConfigurator` only when the purpose and constraints match. The Portfolio and Configurator maintain their own styles independently of the JSON reference.
+4. Map the roles to local styles. Choose the relevant example under `applicationSpecific` for the Portfolio, Building Configurator or Building System T1. Keep browser animation separate from [video timing](MOTION.md#wave-timing). The Portfolio and Configurator maintain their own styles independently of the JSON reference.
 5. Review real content at the intended size. Check the widest label, a long title, the smallest annotation and the busiest image. Test the fallback typeface, contrast, keyboard use and reduced motion where applicable.
 
 ## Maintain it
