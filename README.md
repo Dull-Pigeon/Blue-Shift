@@ -2,11 +2,17 @@
 
 Blue Shift is Lin Wenqi's personal design system for technical art presentations and development tools. This repository is the sole source of the guidelines and design tokens.
 
+[Visual reference](Reference/README.md) · [Design a new page](GUIDELINES.md#designing-a-new-page) · [Guidelines](GUIDELINES.md) · [Motion](MOTION.md) · [Tokens](tokens.json)
+
+[![Blue Shift. An offset italic line leads into a drawing of seven arches. The fourth arch is picked out in blue.](Reference/overview.png)](Reference/README.md)
+
 The Portfolio introduced the contrast between an emphatic condensed title and an offset italic serif phrase. The same composition gives the author a small signature and the work a large, uninterrupted field. Cool paper, mist-blue sections, deep navy and thin rules carry that hierarchy into long articles. In the Building Configurator, the same colors help distinguish the drawing, the controls and the current selection.
 
 The reference typefaces are **Anton** for display, **Source Serif 4** for editorial headings and italics, and **Inter** for reading and controls. The Portfolio serves its own WOFF2 files. See [Typography](GUIDELINES.md#typography) for the font sources, licenses, fallback order and web-specific adjustments.
 
 ## Start here
+
+Follow the fourth arch through the [visual reference](Reference/README.md) to see the type hierarchy, color pairings and the difference between a fair comparison and a misleading one. For the responsive version, open [Reference/index.html](Reference/index.html) locally. The screenshots preserve the type offline.
 
 | Question | Reference |
 | --- | --- |
@@ -21,7 +27,7 @@ The reference typefaces are **Anton** for display, **Source Serif 4** for editor
 
 **Motion design** — [MOTION.md](MOTION.md) is the definitive guide for video and motion graphics. The approved principles apply across projects. [Match + Wave and Spiral E](MOTION.md#selected-references) document the first video application in Project Confluence's Building System T1. The complete film still awaits final review.
 
-**Proposed extensions** — Technical diagram systems, presentation slides, technical documentation and additional development tools still need review in their intended medium. [Motion experiments](MOTION.md#experiments) remain proposals.
+**Proposed extensions** — Technical diagram systems, presentation slides, technical documentation and additional development tools still need review in their intended medium. The [web proposals](GUIDELINES.md#proposed-web-treatments) and [motion experiments](MOTION.md#experiments) have separate review criteria.
 
 The identity governs the presentation around the work. The game world's art direction, architecture, environmental palette and fictional brands belong to their respective projects. A warm render or a multicolored graph can sit intact on a Blue Shift page.
 
@@ -29,7 +35,7 @@ The Portfolio owns its templates, styles, fonts, media and build. The Building C
 
 ## Adopt it
 
-1. Identify the main task and the evidence it needs. Choose the first thing a viewer should see, the explanation that follows and the action they can take.
+1. Identify the main task and the evidence it needs. Use the [page decisions](GUIDELINES.md#designing-a-new-page) to choose a hierarchy before borrowing a layout.
 2. Read the relevant section of the guidelines. **Established** applies across projects. **Application-specific** describes an implementation in context. **Proposed** needs a trial and approval in the target medium.
 3. For tooling, read a local copy of [tokens.json](tokens.json) or retrieve the [raw JSON](https://raw.githubusercontent.com/Dull-Pigeon/Blue-Shift/main/tokens.json) during setup. Keep runtime styles local. Parse the tokens with a standard JSON reader. Resolve each `established.color.roles` value by key in `established.color.primitives`. For example, `textPrimary` resolves to `ink`, then `#11253F`. Start with `established.typefaces` for the family names. The Portfolio's `typography.families` and `typography.webFonts` map the same roles to CSS stacks and local files. Resolve the recorded font paths from the [Portfolio Dist directory](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/main/Dist). Preserve CSS units and responsive expressions when implementing for the web.
 4. Map the roles to local styles. Choose the relevant example under `applicationSpecific` for the Portfolio, Building Configurator or Building System T1. Keep browser animation separate from [video timing](MOTION.md#wave-timing). The Portfolio and Configurator maintain their own styles independently of the JSON reference.

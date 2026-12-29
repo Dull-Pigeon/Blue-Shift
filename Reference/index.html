@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Shift — Visual reference</title>
+<style>
+/* Use the four original faces from the reviewed Portfolio revision. */
+@font-face {
+  font-family: Anton;
+  src: url("https://raw.githubusercontent.com/Dull-Pigeon/Technical-Art-Portfolio/a40554f2e112ef8c0e425b9f298a638d7e1663bf/Dist/Assets/Fonts/anton-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("https://raw.githubusercontent.com/Dull-Pigeon/Technical-Art-Portfolio/a40554f2e112ef8c0e425b9f298a638d7e1663bf/Dist/Assets/Fonts/sourceserif4-normal.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("https://raw.githubusercontent.com/Dull-Pigeon/Technical-Art-Portfolio/a40554f2e112ef8c0e425b9f298a638d7e1663bf/Dist/Assets/Fonts/sourceserif4-italic.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap; font-style: italic;
+}
+@font-face {
+  font-family: Inter;
+  src: url("https://raw.githubusercontent.com/Dull-Pigeon/Technical-Art-Portfolio/a40554f2e112ef8c0e425b9f298a638d7e1663bf/Dist/Assets/Fonts/inter-normal.woff2") format("woff2");
+  font-weight: 400 700; font-display: swap; size-adjust: 96%;
+}
+:root {
+  --paper:#edf2f5; --panel:#e0eaf2; --ink:#11253f; --accent:#226bb8;
+  --sky:#63b8e3; --muted:#40576c; --line:#afc2d0;
+  --strong:#2166af; --hover:#0c4862;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --display:Anton,Impact,Haettenschweiler,"Arial Narrow Bold",system-ui,sans-serif;
+  --gap:clamp(18px,2.4vw,36px); --pad:clamp(20px,5vw,76px);
+  --space:clamp(36px,5.5vw,76px);
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif; font-synthesis:none}
+h1,h2,h3,p,figure,dl,dd {margin:0}
+p {text-wrap:pretty; max-width:58ch}
+h2,h3 {font:450 clamp(2.15rem,4vw,3.95rem)/1.06 var(--serif); letter-spacing:-.05em; text-wrap:balance}
+h3 {font-size:clamp(1.65rem,2.5vw,2.55rem); letter-spacing:-.035em; line-height:1.13}
+em {font-family:var(--serif); font-weight:400}
+a {color:var(--accent); font-weight:600; text-decoration:none}
+a:hover,a:focus-visible,summary:hover {color:var(--hover)}
+:focus-visible {outline:3px solid var(--accent); outline-offset:6px}
+.wrap {max-width:1400px; padding-inline:var(--pad); margin:auto}
+.row,header,nav,footer,.cap,summary {display:flex; align-items:center; justify-content:space-between; gap:var(--gap)}
+header {min-height:76px; border-bottom:1px solid var(--line)}
+.brand {font:italic 1.4rem/1.2 var(--serif); letter-spacing:-.02em}
+nav {gap:clamp(15px,3vw,44px)}
+nav a {display:inline-grid; min-height:44px; place-items:center; color:var(--ink); font-size:.92rem}
+nav a::before,nav span {grid-area:1/1}
+nav a::before {content:attr(data-label); font-weight:700; visibility:hidden}
+nav a[aria-current] {font-weight:700; color:var(--accent)}
+nav a:hover,nav a:focus-visible {color:var(--hover)}
+.title,.grid {display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap)}
+.title {padding-block:clamp(36px,4.8vw,68px) clamp(38px,4vw,56px); align-items:end}
+h1 {grid-column:1/9;font-weight:400}
+h1 strong,.display {display:block; font:400 min(12.6vw,11rem)/.99 var(--display); letter-spacing:normal}
+h1 em {display:block; margin:.09em 0 0 22%; color:var(--accent); font-size:min(6.7vw,5.8rem); line-height:1.08; letter-spacing:-.055em}
+.title p {grid-column:9/-1; padding-bottom:.28em; font-size:clamp(1rem,1.32vw,1.21rem); line-height:1.52}
+.dark {background:var(--ink); color:var(--paper)}
+.mist {background:var(--panel)}
+.dark .label,.dark em,.dark a {color:var(--sky)}
+.dark a:hover,.dark a:focus-visible {color:var(--paper)}
+.dark :focus-visible {outline-color:var(--sky)}
+.label,dt {font:600 12px/1.65 Inter,"Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:1px; font-variant-numeric:tabular-nums}
+.hero {align-items:center; padding-block:clamp(20px,2.1vw,34px)}
+.hero svg {grid-column:1/9; display:block; width:100%}
+.hero .copy {grid-column:9/-1; padding-block:24px}
+.copy h2 {margin:.34em 0 .47em; font-size:clamp(2.1rem,3.85vw,3.55rem)}
+.copy p {color:var(--panel); max-width:32ch}
+.copy a {display:inline-block; margin-top:1.3em}
+section.wrap,section>.wrap:not(.hero) {padding-block:var(--space)}
+.intro {align-items:end; margin-bottom:clamp(24px,3vw,45px)}
+.intro>div {grid-column:1/7}
+.intro>p {grid-column:7/-1; color:var(--muted)}
+.intro .label {display:block; margin-bottom:.8em; color:var(--muted)}
+.spec {padding-block:24px; align-items:center; border-top:1px solid var(--line)}
+.spec>div {grid-column:1/5}
+.spec .sample {grid-column:5/-1}
+.spec small,.small {color:var(--muted); font-size:.91rem; line-height:1.55}
+.spec small {display:block; margin-top:3px}
+.spec .display {font-size:clamp(3.4rem,7vw,6.6rem);line-height:.98}
+.serif {font:450 clamp(1.95rem,3.55vw,3.55rem)/1.1 var(--serif); letter-spacing:-.045em; text-wrap:balance}
+.serif em {color:var(--accent)}
+.prose {font-size:1.0625rem; line-height:1.72; letter-spacing:-.01em}
+.spec:last-child {padding-bottom:0}
+.palette {display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:2.6rem}
+.swatch {font-size:.94rem; font-weight:600}
+.swatch:before {content:""; display:block; background:var(--paint); height:clamp(60px,7.4vw,100px); margin-bottom:.74rem}
+.swatch:first-child:before,.swatch:nth-child(2):before {border:1px solid var(--line)}
+.swatch small {display:block; font-size:.83rem; font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums}
+.fields {display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.fields>div {padding:clamp(18px,2.4vw,34px); min-width:0}
+.fields>div:first-child {background:var(--paper)}
+.fields .mist {border-left:1px solid var(--line)}
+.fields h3 {margin:.3em 0 .75em}
+.fields .row {border-top:1px solid var(--line); gap:6px; padding-block:.56em; font-variant-numeric:tabular-nums}
+.fields .row:last-child {padding-bottom:0}
+.fields b {font-weight:600}
+.fields small {font-size:.83rem}
+.fields+p {margin-top:1.2rem; max-width:80ch}
+#controls {border-top:1px solid var(--line)}
+figure {border:1px solid var(--line); background:var(--paper)}
+.split {display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.split>div {padding:clamp(16px,2.5vw,32px);background:var(--paper)}
+.split svg {display:block;width:100%;margin-block:12px 2px}
+figcaption {font-size:.875rem; line-height:1.5; padding:10px 14px; color:var(--muted); border-top:1px solid var(--line)}
+.cap {color:var(--muted); font-size:.95rem; gap:10px}
+.reading {margin-top:var(--gap);align-items:start}
+.reading h3 {grid-column:1/6}
+.reading p {grid-column:6/-1}
+.controls {align-items:start}
+.controls>div:first-child {grid-column:1/6}
+.controls>div:last-child {grid-column:7/-1}
+.controls h2 {margin:.2em 0 .45em}
+.controls p {margin-bottom:1rem}
+dt {color:var(--muted)}
+dl .row,details {border-top:1px solid var(--line)}
+dl .row {padding-block:13px}
+dd {font-variant-numeric:tabular-nums}
+details {border-bottom:1px solid var(--line)}
+summary {color:var(--accent); font-weight:600; min-height:56px; cursor:pointer;list-style:none}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"+"; font-weight:400; font-size:1.5em}
+details[open] summary::after {content:"−"}
+details p {color:var(--muted);padding-top:14px}
+.actions {display:grid; grid-template-columns:1fr 1fr; margin-top:2.5rem}
+.actions>div {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(22px,2.7vw,40px)}
+.actions .button {display:inline-block; padding:13px 20px; font-weight:600; font-size:.875rem; background:#c5e5f6; color:var(--ink); border:1px solid #c5e5f6; text-align:center}
+.dark .button:hover {background:white}
+.dark .button:active {background:var(--panel)}
+.mist .button {color:var(--paper); background:var(--ink);border-color:transparent}
+.mist .button:hover {background:var(--strong)}
+.mist .button:active {background:var(--hover)}
+.mist .button:focus-visible {outline-color:var(--strong)}
+.actions+p {margin-top:1.2rem;max-width:none}
+.examples {display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding-block:2rem;border-top:1px solid var(--line)}
+.examples h3 {margin-bottom:16px}
+.examples p {color:var(--muted)}
+.examples .label {display:block;margin-bottom:16px}
+.examples .good {font-size:2.1rem}
+.examples .bad {font:600 1.32rem/1.38 Inter,Arial,sans-serif;letter-spacing:.025em;text-transform:uppercase;color:var(--strong)}
+.examples svg {display:block;width:100%;margin-bottom:1em}
+.examples:last-child {padding-bottom:0}
+footer {padding-block:24px;flex-wrap:wrap;font-size:.9rem}
+footer a {display:inline-block;padding:10px 0}
+#fallback {max-width:none;padding-block:16px}
+#fallback a {display:inline-block;margin-right:12px;padding-block:6px}
+[hidden] {display:none}
+@media(max-width:950px){
+  .title p {grid-column:1/10;margin-top:1.5em}
+  .actions>div {flex-direction:column;align-items:start}
+  .fields {grid-template-columns:1fr}
+  .fields .mist {border-top:1px solid var(--line);border-left:none}
+  .palette {grid-template-columns:repeat(4,1fr);row-gap:1em}
+  .hero svg {grid-column:1/8}
+  .hero .copy {grid-column:8/-1}
+}
+@media(max-width:740px){
+  .grid {display:block}
+  h1,.title p {grid-column:1/-1}
+  h1 strong {font-size:18vw}
+  h1 em {font-size:9.8vw;margin-left:16%}
+  .title p {margin-top:1em}
+  .hero .copy {padding:8px 0 20px}
+  .copy p {max-width:48ch}
+  .copy h2 br {display:none}
+  .intro>p,.reading p {margin-top:14px}
+  .spec .sample {margin-top:15px}
+  .spec {padding-block:18px}
+  .controls>div+div {margin-top:1.6rem}
+  .split,.actions,.examples {grid-template-columns:1fr}
+  .actions>div {flex-direction:row;align-items:center}
+  .palette {grid-template-columns:repeat(3,1fr)}
+  .examples {row-gap:2.2rem}
+  header {flex-wrap:wrap;gap:2px;padding-top:14px}
+  nav {width:100%;gap:6px}
+  nav a {font-size:.86rem}
+}
+@media(max-width:380px){
+  nav {display:grid;grid-template-columns:repeat(3,1fr);row-gap:0}
+  .actions>div {flex-direction:column;align-items:start}
+  .swatch small {font-size:.75rem}
+}
+</style>
+</head>
+<body id="top">
+<aside id="fallback" class="wrap dark" hidden>
+  The reference fonts could not load. View the original lettering in these local captures.<br>
+  <a href="overview.png">Overview</a>
+  <a href="type.png">Type</a>
+  <a href="color.png">Color</a>
+  <a href="figures.png">Figures</a>
+  <a href="controls.png">Controls</a>
+  <a href="review.png">Review</a>
+  <a href="mobile.png">Phone layout</a>
+  <a href="mobile-figures.png">Stacked pair</a>
+</aside>
+<main>
+<div id="opening">
+  <div class="wrap">
+    <header>
+      <span class="brand">Lin Wenqi</span>
+      <nav aria-label="Visual reference">
+        <a href="#top" data-label="Overview" aria-current="location"><span>Overview</span></a>
+        <a href="#type" data-label="Type"><span>Type</span></a>
+        <a href="#color" data-label="Color"><span>Color</span></a>
+        <a href="#figures" data-label="Figures"><span>Figures</span></a>
+        <a href="#controls" data-label="Controls"><span>Controls</span></a>
+        <a href="#review" data-label="Review"><span>Review</span></a>
+      </nav>
+    </header>
+    <div class="title">
+      <h1><strong>BLUE SHIFT</strong><em>Visual reference</em></h1>
+      <p>Read the silhouette first. Then follow a single edge, compare two dimensions and check the detail that explains the difference.</p>
+    </div>
+  </div>
+  <div class="dark">
+    <div class="wrap grid hero">
+      <svg viewBox="0 0 780 585" role="img" aria-labelledby="arch-description">
+        <title id="arch-description">Seven identical arches in oblique projection. The fourth arch is blue and its crown is marked 04.</title>
+        <defs>
+          <pattern id="mesh" patternUnits="userSpaceOnUse" width="62" height="31">
+            <path d="M0 0L62 31M62 0L0 31" fill="none" stroke="#63b8e3" stroke-width=".65"/>
+          </pattern>
+          <linearGradient id="ground"><stop stop-color="white" stop-opacity="0"/><stop offset=".2" stop-color="white"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="0"/></linearGradient>
+          <mask id="fade"><rect width="780" height="585" fill="url(#ground)"/></mask>
+          <linearGradient id="side" x2=".8" y2=".7">
+            <stop stop-color="#edf2f5"/><stop offset=".45" stop-color="#afc2d0"/><stop offset="1" stop-color="#40576c"/>
+          </linearGradient>
+          <linearGradient id="face" x2=".28" y2="1">
+            <stop stop-color="#edf2f5"/><stop offset=".48" stop-color="#e0eaf2"/><stop offset="1" stop-color="#afc2d0"/>
+          </linearGradient>
+          <linearGradient id="blue" x2=".7" y2="1">
+            <stop stop-color="#63b8e3"/><stop offset="1" stop-color="#226bb8"/>
+          </linearGradient>
+          <g id="arch" stroke="#11253f" stroke-linejoin="round" stroke-width="1.2">
+            <path fill="url(#side)" d="M0 114A114 114 0 0 1 228 114V250L242 240V104A114 114 0 0 0 14 104Z"/>
+            <path fill="url(#side)" d="M32 250L46 240V104A82 82 0 0 1 210 104L196 114A82 82 0 0 0 32 114Z"/>
+            <path d="M0 250V114A114 114 0 0 1 228 114V250H196V114A82 82 0 0 0 32 114V250Z"/>
+            <path d="M228 114l14 -10M32 114l14 -10M0 114h32M196 114h32" fill="none" stroke-width=".7" opacity=".46"/>
+          </g>
+        </defs>
+        <g mask="url(#fade)" opacity=".29">
+          <path fill="url(#mesh)" d="M0 410L502 159 780 298V390L390 585H180L0 495Z"/>
+        </g>
+        <g transform="matrix(1 .32 0 1 56 220)">
+          <g fill="#11253f" stroke="#63b8e3" opacity=".56" stroke-width="1">
+            <path d="M-60 250H307M-60 240l580 -419M-26 269L497 -109M168 293L691 -85" fill="none" stroke-dasharray="6 6"/>
+            <path d="M0 250L446 -72H674L228 250Z" stroke="none"/>
+          </g>
+          <g fill="url(#face)">
+            <use href="#arch" x="432" y="-312"/>
+            <use href="#arch" x="360" y="-260"/>
+            <use href="#arch" x="288" y="-208"/>
+            <use href="#arch" x="216" y="-156" fill="url(#blue)"/>
+            <use href="#arch" x="144" y="-104"/>
+            <use href="#arch" x="72" y="-52"/>
+            <use href="#arch" x="0" y="0"/>
+          </g>
+        </g>
+        <g stroke="#63b8e3" fill="none" stroke-width="1.5">
+          <path d="M367 175L241 49H117"/>
+          <circle cx="367" cy="175" r="5" fill="#11253f"/>
+          <path d="M42 47h18m-9 -9v18M717 47h18m-9 -9v18M717 538h18m-9 -9v18M42 538h18m-9 -9v18"/>
+        </g>
+        <text x="117" y="37" fill="#63b8e3" font-size="24" font-weight="600" letter-spacing="1">04</text>
+      </svg>
+      <div class="copy">
+        <div class="label">01 &nbsp; / &nbsp; Oblique projection</div>
+        <h2>One profile.<br> <em>Seven frames.</em></h2>
+        <p>Follow the fourth arch from its crown to the floor. A single change of color separates it from the six repeats without hiding its neighbors.</p>
+        <a href="#figures">Compare the spacing</a>
+      </div>
+    </div>
+  </div>
+</div>
+<section id="type" class="wrap">
+  <div class="grid intro">
+    <div><span class="label">02 &nbsp; / &nbsp; Typography</span><h2>Three voices</h2></div>
+    <p>The condensed line names the subject. The italic changes its pace. Keep the explanation and the smallest measurements in Inter.</p>
+  </div>
+  <div class="spec grid">
+    <div><b class="label">Anton</b><small>Display · 400 · 0.98 line height</small></div>
+    <div class="sample display">PROFILE</div>
+  </div>
+  <div class="spec grid">
+    <div><b class="label">Source Serif 4</b><small>Upright 450 · Italic 400<br>1.1 line height · −0.045em tracking</small></div>
+    <div class="sample serif">How the space between arches changes <em>the view along the row</em></div>
+  </div>
+  <div class="spec grid">
+    <div><b class="label">Inter</b><small>Body · 400 · 1.72 line height</small></div>
+    <p class="sample prose">In plan, each arch appears as a narrow band. Read from the same end of the row to find the fourth band in both drawings.</p>
+  </div>
+  <div class="spec grid">
+    <div><b class="label">Inter</b><small>Label · 12px · 600 · 1px tracking</small></div>
+    <div class="sample label">04 &nbsp; / &nbsp; Centerline spacing</div>
+  </div>
+</section>
+<section id="color" class="mist">
+ <div class="wrap">
+  <div class="grid intro">
+    <div><span class="label">03 &nbsp; / &nbsp; Color</span><h2>Read the surface</h2></div>
+    <p>Test the actual pair. A blue that works for small text on Paper falls just below the 4.5:1 threshold on Panel.</p>
+  </div>
+  <div class="palette">
+    <div class="swatch" style="--paint:var(--paper)">Paper<small>#EDF2F5</small></div>
+    <div class="swatch" style="--paint:var(--panel)">Panel<small>#E0EAF2</small></div>
+    <div class="swatch" style="--paint:var(--ink)">Ink<small>#11253F</small></div>
+    <div class="swatch" style="--paint:var(--accent)">Accent<small>#226BB8</small></div>
+    <div class="swatch" style="--paint:var(--sky)">Sky<small>#63B8E3</small></div>
+    <div class="swatch" style="--paint:var(--muted)">Muted<small>#40576C</small></div>
+    <div class="swatch" style="--paint:var(--line)">Line<small>#AFC2D0</small></div>
+  </div>
+  <div class="fields">
+    <div>
+      <span class="label">Paper</span><h3>Reading text</h3>
+      <div class="row"><b style="color:var(--accent)">Accent</b><small>4.82:1 · Pass</small></div>
+      <div class="row"><b style="color:var(--muted)">Muted</b><small>6.66:1 · Pass</small></div>
+    </div>
+    <div class="mist">
+      <span class="label">Panel</span><h3>Section change</h3>
+      <div class="row"><b style="color:var(--accent)">Accent</b><small>4.46:1 · Fail</small></div>
+      <div class="row"><b style="color:var(--strong)">Accent Strong</b><small>4.80:1 · Pass</small></div>
+    </div>
+    <div class="dark">
+      <span class="label">Ink</span><h3>Inverse field</h3>
+      <div class="row"><b>Paper</b><small>13.69:1 · Pass</small></div>
+      <div class="row"><b style="color:var(--sky)">Sky</b><small>6.98:1 · Pass</small></div>
+    </div>
+  </div>
+  <p class="small">The Portfolio uses <strong>Accent Strong #2166AF</strong> locally on Panel. Keep Line for quiet seams. Use a stronger cue wherever a boundary carries information.</p>
+ </div>
+</section>
+<section id="figures" class="wrap">
+  <div class="grid intro">
+    <div><span class="label">04 &nbsp; / &nbsp; Composition</span><h2>Hold the scale</h2></div>
+    <p>Set both plans against the same left edge. Only the distance between centers changes. The fourth band stays blue so you can track its position.</p>
+  </div>
+  <figure>
+   <div class="split">
+    <div>
+      <div class="cap"><span class="label">Plan A</span><span>40 mm centers</span></div>
+      <svg viewBox="0 0 420 230" role="img" aria-label="Seven parallel bands on 40 mm centers. The first center is fixed and the fourth is blue.">
+        <path stroke="#afc2d0" stroke-width="1" fill="none" d="M12 78H408M12 196H408M30 62V211"/>
+        <g fill="#11253f">
+          <rect x="24" y="78" width="12" height="118"/>
+          <rect x="64" y="78" width="12" height="118"/>
+          <rect x="104" y="78" width="12" height="118"/>
+          <rect x="144" y="78" width="12" height="118" fill="#226bb8"/>
+          <rect x="184" y="78" width="12" height="118"/>
+          <rect x="224" y="78" width="12" height="118"/>
+          <rect x="264" y="78" width="12" height="118"/>
+        </g>
+        <g transform="translate(110 0)">
+          <path d="M0 68V35M40 68V35M0 45H40M-5 50L5 40M35 50L45 40" fill="none" stroke="#11253f" stroke-width="1.6"/>
+          <text x="20" y="25" font-size="20" font-weight="600" text-anchor="middle" fill="#11253f">40 mm</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="cap"><span class="label">Plan B</span><span>60 mm centers</span></div>
+      <svg viewBox="0 0 420 230" role="img" aria-label="Seven parallel bands on 60 mm centers. The first center is fixed and the fourth is blue.">
+        <path stroke="#afc2d0" stroke-width="1" fill="none" d="M12 78H408M12 196H408M30 62V211"/>
+        <g fill="#11253f">
+          <rect x="24" y="78" width="12" height="118"/>
+          <rect x="84" y="78" width="12" height="118"/>
+          <rect x="144" y="78" width="12" height="118"/>
+          <rect x="204" y="78" width="12" height="118" fill="#226bb8"/>
+          <rect x="264" y="78" width="12" height="118"/>
+          <rect x="324" y="78" width="12" height="118"/>
+          <rect x="384" y="78" width="12" height="118"/>
+        </g>
+        <g transform="translate(150 0)">
+          <path d="M0 68V35M60 68V35M0 45H60M-5 50L5 40M55 50L65 40" fill="none" stroke="#11253f" stroke-width="1.6"/>
+          <text x="30" y="25" font-size="20" font-weight="600" text-anchor="middle" fill="#11253f">60 mm</text>
+        </g>
+      </svg>
+    </div>
+   </div>
+   <figcaption>Plan study. Six intervals place the last center 240&nbsp;mm from the first in A and 360&nbsp;mm in B. The band width stays at 12&nbsp;mm.</figcaption>
+  </figure>
+  <div class="grid reading">
+    <h3>One caption connects the pair.</h3>
+    <p>On a wide page, compare left to right. On a phone, read A above B. Keep the dimensions outside the bands and the explanation next to the drawings in either order.</p>
+  </div>
+</section>
+<section id="controls" class="wrap">
+  <div class="grid controls">
+    <div>
+      <span class="label">05 &nbsp; / &nbsp; Components</span>
+      <h2>What can I do?</h2>
+      <p>The table describes the drawing. The link returns to it. The disclosure gives the calculation without interrupting the comparison.</p>
+      <a href="#figures">Return to the plans</a>
+    </div>
+    <div>
+      <dl>
+        <div class="row"><dt>Projection</dt><dd>Plan</dd></div>
+        <div class="row"><dt>Frame count</dt><dd>07</dd></div>
+        <div class="row"><dt>Band width</dt><dd>12 mm</dd></div>
+      </dl>
+      <details>
+        <summary>How to read the clear gap</summary>
+        <p>Subtract the band width from the center spacing. The gap measures 28 mm in A and 48 mm in B.</p>
+      </details>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="dark"><h3>Kinetica</h3><a class="button" href="https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/kinetica/" aria-label="Explore Kinetica case study">Explore case study</a></div>
+    <div class="mist"><h3>Confluence</h3><a class="button" href="https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/" aria-label="Explore Confluence case study">Explore case study</a></div>
+  </div>
+  <p class="small">Portfolio actions. Tab through the links to see focus. Press Enter or Space on the disclosure to open or close it.</p>
+</section>
+<section id="review" class="mist">
+ <div class="wrap">
+  <div class="grid intro">
+    <div><span class="label">06 &nbsp; / &nbsp; Review</span><h2>What gets lost?</h2></div>
+    <p>Read each pair without the explanation first. Can you pick out the subject and tell which measurement changed?</p>
+  </div>
+  <div class="examples">
+    <div>
+      <span class="label">Keep &nbsp; / &nbsp; Hierarchy</span>
+      <h3 class="good">Seven arches <em>in plan</em></h3>
+      <p>Look for the fourth band.</p>
+    </div>
+    <div>
+      <span class="label">Avoid &nbsp; / &nbsp; Equal emphasis</span>
+      <h3 class="bad">Seven arches in plan<br>Look for the fourth band.</h3>
+      <p>With every word competing, the instruction reads like another title.</p>
+    </div>
+  </div>
+  <div class="examples">
+    <div>
+      <span class="label">Keep &nbsp; / &nbsp; One scale</span>
+      <svg viewBox="0 0 440 126" role="img" aria-label="The second row extends farther at the same scale.">
+        <text x="0" y="36" fill="#11253f" font-size="21" font-weight="600">A</text>
+        <g transform="translate(48 10) scale(1)" fill="#11253f">
+          <rect x="-6" width="12" height="30"/>
+          <rect x="34" width="12" height="30"/>
+          <rect x="74" width="12" height="30"/>
+          <rect x="114" width="12" height="30" fill="#226bb8"/>
+          <rect x="154" width="12" height="30"/>
+          <rect x="194" width="12" height="30"/>
+          <rect x="234" width="12" height="30"/>
+        </g>
+        <text x="0" y="104" fill="#11253f" font-size="21" font-weight="600">B</text>
+        <g transform="translate(48 78) scale(1)" fill="#11253f">
+          <rect x="-6" width="12" height="30"/>
+          <rect x="54" width="12" height="30"/>
+          <rect x="114" width="12" height="30"/>
+          <rect x="174" width="12" height="30" fill="#226bb8"/>
+          <rect x="234" width="12" height="30"/>
+          <rect x="294" width="12" height="30"/>
+          <rect x="354" width="12" height="30"/>
+        </g>
+      </svg>
+      <p>The empty space after A shows how much farther B extends. Leave that space open.</p>
+    </div>
+    <div>
+      <span class="label">Avoid &nbsp; / &nbsp; Independent zoom</span>
+      <svg viewBox="0 0 440 126" role="img" aria-label="The first row has been enlarged to erase the difference in span.">
+        <text x="0" y="36" fill="#11253f" font-size="21" font-weight="600">A</text>
+        <g transform="translate(48 10) scale(1.5)" fill="#11253f">
+          <rect x="-6" width="12" height="30"/>
+          <rect x="34" width="12" height="30"/>
+          <rect x="74" width="12" height="30"/>
+          <rect x="114" width="12" height="30" fill="#226bb8"/>
+          <rect x="154" width="12" height="30"/>
+          <rect x="194" width="12" height="30"/>
+          <rect x="234" width="12" height="30"/>
+        </g>
+        <text x="0" y="104" fill="#11253f" font-size="21" font-weight="600">B</text>
+        <g transform="translate(48 78) scale(1)" fill="#11253f">
+          <rect x="-6" width="12" height="30"/>
+          <rect x="54" width="12" height="30"/>
+          <rect x="114" width="12" height="30"/>
+          <rect x="174" width="12" height="30" fill="#226bb8"/>
+          <rect x="234" width="12" height="30"/>
+          <rect x="294" width="12" height="30"/>
+          <rect x="354" width="12" height="30"/>
+        </g>
+      </svg>
+      <p>Enlarging A to fill the width hides the change in span and makes the bands look thicker.</p>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="dark"><footer class="wrap">
+ <span class="brand">Blue Shift</span>
+ <a href="#top">Back to top</a>
+</footer></div>
+<script>
+const links = [...document.querySelectorAll("nav a")];
+const targets = links.map(link => document.querySelector(link.hash));
+function markCurrent() {
+  const last = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const index = last ? links.length-1 : targets.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 3);
+  links.forEach((link,i) => {
+    if (i === index) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+}
+for (const event of ["scroll","resize","pageshow"]) addEventListener(event,markCurrent);
+document.fonts.ready.then(() => {
+  const missing = [...document.fonts].some(face => face.status === "error");
+  document.getElementById("fallback").hidden = !missing;
+  markCurrent();
+});
+</script>
+</body>
+</html>

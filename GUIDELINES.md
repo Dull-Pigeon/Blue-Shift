@@ -1,12 +1,12 @@
 # Blue Shift design guidelines
 
-[Overview](README.md) · [Motion](MOTION.md) · [Tokens](tokens.json) · [Color](#color-system) · [Type](#typography) · [Layout](#layout-and-spacing) · [Interaction](#components-and-interaction) · [Evidence](#images-and-technical-presentation) · [Cross-media use](#cross-media-application)
+[Overview](README.md) · [Visual reference](Reference/README.md) · [Page decisions](#designing-a-new-page) · [Motion](MOTION.md) · [Tokens](tokens.json) · [Color](#color-system) · [Type](#typography) · [Layout](#layout-and-spacing) · [Interaction](#components-and-interaction) · [Evidence](#images-and-technical-presentation) · [Cross-media use](#cross-media-application)
 
 Blue Shift gives technical work two reading distances. Across a page, a condensed title, an italic counterpoint and a large image establish the subject. Up close, the reader can follow a label to a parameter, compare two results or inspect a connection in a graph. The composition has to work at both distances.
 
 | Status | How to use it |
 | --- | --- |
-| **Established** | Apply the approved visual principle or shared color role across projects. |
+| **Established** | Apply the approved principle or shared role in projects that adopt Blue Shift. |
 | **Application-specific** | Use the recorded value or behavior to understand a particular surface. Check its fit before reusing it elsewhere. |
 | **Proposed** | Test with real material in the intended medium. Approval is still pending. |
 
@@ -20,9 +20,23 @@ Blue Shift gives technical work two reading distances. Across a page, a condense
 - **Keep the evidence legible.** Separate the claim, the image that supports it and any qualification needed to interpret it. Remove repeated metadata and production notes. Keep distinctions between a plan, a test and a completed result.
 - **Give every mark a job.** A rule divides adjacent readings, a border contains evidence, a highlight identifies a change. Avoid decorative curves, arrows on every link, oversized signatures and repeated panels around ordinary prose.
 
+### Designing a new page
+
+Use these decisions to apply the established principles. The [drawing study](Reference/README.md) illustrates one answer.
+
+1. **Name what readers must notice.** Write the question the page answers. If it asks where a part sits, lead with a view that includes its neighbors. If it asks how far it moved, lead with the matched pair.
+2. **Choose the first reading.** Give the subject the strongest position. Use the italic line for a second thought. Read the title, caption and one label in isolation. If they compete, lower the emphasis of the supporting text before adding a container.
+3. **Size the evidence first.** Find the smallest essential mark at delivery size. Enlarge the figure or put the explanation below it if the mark disappears. Set the text measure by reading a full paragraph. A reader should be able to find the next line and refer back to the figure without losing their place.
+4. **Choose the rhythm.** Keep related steps on one surface with a thin seam. Change the field when the task changes, for example from watching an assembly to inspecting a plan. On a phone, keep each qualification beside its image and preserve the comparison order.
+5. **Decide whether an action helps.** If two stills answer the question, show both. If implementation detail interrupts the main result, put it behind a named disclosure. Keep conclusions and caveats visible before interaction.
+6. **Protect the observation.** Put expression in the type, framing and pace. Keep camera, crop, units and scale comparable. If framing must differ, identify each view and describe what can still be inferred.
+7. **Review the scope.** Test the decision with a second, materially different task. Record what transfers, what breaks, keyboard behavior and small-screen evidence. Keep it local until the author approves a shared rule.
+
 ### Implementation history and precedence
 
-**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. Use the current rendering when a historical example differs.
+**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. For the Portfolio measurements below use the [reviewed implementation at a40554f](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a40554f2e112ef8c0e425b9f298a638d7e1663bf). Links to main and live pages are for navigation and may change. Check later revisions separately before adopting them.
+
+Use `established` for shared values. Within `applicationSpecific.portfolio`, start with the shared role and check the page, surface, state and active media query for an override. For example, `typography.sectionHeading` covers the homepage Notes and About headings. The smaller `home.selectedWorkHeading` identifies the work section above the projects. A new project can share that hierarchy without using either size or the website grid.
 
 The [Portfolio renderer](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs) loads [base CSS](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/styles.css) first. It supplies the reset, body metrics, links, figures, controls and older root defaults. [Blue Shift CSS](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home.css) defines the shared palette and type on `.portfolio-home`, `.kinetica-case`, `.confluence-case`, `.portfolio-journal` and `.portfolio-error`. These body values supersede inherited root values. [Kinetica](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/kinetica.css), [Confluence](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/confluence.css), [Notes](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/notes.css) and [About](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/about.css) styles follow where needed. Check selector specificity, inherited properties, the active media query and the nearest painted background.
 
@@ -30,7 +44,7 @@ The shared frame uses a 1520px maximum and Accent `#226BB8`. The [404 page](http
 
 ## Color system
 
-**Established.** The seven primitives below define the palette. The roles in [tokens.json](tokens.json) refer to these primitives by key. Select the role against the actual surface. A section can change surface while keeping the same text hierarchy.
+**Established.** The seven primitives below define the palette. The CSS names are Portfolio mappings. The roles in [tokens.json](tokens.json) refer to these primitives by key. Select the role against the actual surface. A section can change surface while keeping the same text hierarchy.
 
 | Primitive | sRGB | Portfolio variable | Role, pairing and limit |
 | --- | --- | --- | --- |
@@ -57,7 +71,7 @@ Calculated from opaque sRGB colors using relative luminance and the ratio of lig
 
 **Portfolio only.** Accent on Panel measures 4.46:1, below the ordinary-text target. Use Accent Strong (`--accent-strong`, `#2166AF`, 4.80:1 on Panel) for the Confluence progress line, Kinetica material names, the Notes archive return link and the About authorship link. On Panel, the Kinetica contents bar also uses Accent Strong for the current chapter and for hover or keyboard focus on other chapters. This local value lives in `applicationSpecific.portfolio.color.accentStrong`. Keep the seven primitives unchanged.
 
-Keep Accent on Paper and on large Panel headings such as About. The [AI authorship link](https://dull-pigeon.github.io/Technical-Art-Portfolio/about/authorship/) has no resting underline. On hover or `:focus-visible` its text changes to `#0C4862`. Keyboard focus also adds the Accent outline. Check overlaid text against the changing image behind it.
+Use Accent for ordinary emphasis on Paper and for large headings such as About on Panel. On Ink use Sky for emphasis and Paper for sustained reading. Test the painted surface again when a bar or overlay moves. The [AI authorship link](https://dull-pigeon.github.io/Technical-Art-Portfolio/about/authorship/) has no resting underline. On hover or `:focus-visible` its text changes to `#0C4862`. Keyboard focus also adds the Accent outline. Check overlaid text against the changing image behind it.
 
 The [homepage actions](#portfolio-actions) use Ink on `#C5E5F6` for Kinetica (11.70:1) and Paper on Ink for Confluence (13.69:1). The footer uses `#B7E4FA` for links (11.39:1 on Ink), `#C5D5E5` for secondary text (10.31:1) and `#A7BBCD` for the central descriptor (7.82:1). Selection uses Ink on `#C4E5F1` (11.63:1). These are local treatments. The footer link and secondary values override `--accent` and `--muted` within the footer.
 
@@ -97,29 +111,36 @@ The files below are the Latin WOFF2 subsets supplied by Google Fonts. Keep each 
 | [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) | [Upright](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/sourceserif4-normal.woff2) · [Italic](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/sourceserif4-italic.woff2) | [Source Serif 4 OFL](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/sourceserif4-OFL.txt) |
 | [Inter](https://fonts.google.com/specimen/Inter) | [Upright](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/inter-normal.woff2) · [Italic](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/inter-italic.woff2) · [U+2260 for the Kinetica inequality sign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/inter-not-equal.woff2) | [Inter OFL](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/Assets/Fonts/inter-OFL.txt) |
 
-**Portfolio calibration.** Inter uses `size-adjust: 96%` on each face to keep the reading measure close to the earlier Segoe UI layout. Keep nominal sizes and line heights in the styles below. Do not apply this correction twice. Source Serif 4 uses weight 450 for headings and 400 for regular prose and the main italic accents. Check the actual faces, including the inequality sign, in a browser after replacing any files.
+**Portfolio calibration.** Inter uses `size-adjust: 96%` on each face to keep the reading measure close to the earlier Segoe UI layout. Keep nominal sizes and line heights in the styles below. Do not apply this correction twice. Source Serif 4 generally uses 450 for headings and 400 for editorial prose and the main italic accents. The italic About heading inherits 450. Check the actual faces, including the inequality sign, in a browser after replacing any files.
 
 | Portfolio role | Size | Weight / line height | Tracking and use |
 | --- | --- | --- | --- |
 | Masthead lead | `clamp(3.5rem, 10.8vw, 10.2rem)` | 400 / 0.94 | Normal tracking, uppercase |
 | Masthead response | `clamp(2.5rem, 5.5vw, 5.3rem)` | 400 / 1.15 | −0.05em, italic serif |
 | Kinetica case title | `clamp(4rem, 11vw, 10.5rem)` | 400 / 0.98 | Normal tracking, uppercase. The italic subtitle uses −0.035em. |
-| Home section heading | `clamp(2.15rem, 3.8vw, 3.6rem)` | 450 / 1.12 | −0.05em, serif. Archive title overrides size with `clamp(2.35rem, 4.7vw, 4.5rem)`. |
+| Home section heading | `clamp(2.15rem, 3.8vw, 3.6rem)` | 450 / 1.12 | −0.05em, serif. Development Notes is a link. About is a static italic heading on Panel. |
+| Selected Work | `clamp(1.2rem, 1.7vw, 1.6rem)` | 450 / 1.25 | −0.035em, Paper on Ink. This quieter heading leaves the project title dominant. |
+| Kinetica chapter | `clamp(2.2rem, 4.4vw, 4.2rem)` | 450 / 1.05 | −0.055em. Emphasized words keep the heading weight. |
+| Confluence case title | `min(8.9vw, 8.4rem)` | 400 / 0.98 | Anton. The Source Serif 4 italic response uses `min(3.55vw, 3.35rem)` at 400 / 1.1 with −0.04em tracking. |
+| Confluence chapter | `clamp(2.15rem, 4vw, 3.95rem)` | 450 / 1.06 | −0.05em. The lead and ordinary third-level headings use `clamp(1.65rem, 2.5vw, 2.55rem)` at 450 / 1.13 with −0.035em tracking. |
+| Notes archive title | `clamp(2.35rem, 4.7vw, 4.5rem)` | 450 / 1.12 | −0.05em, serif. Month labels use Inter. |
 | Article title | `clamp(1.95rem, 3.55vw, 3.55rem)` | 450 / 1.1 | −0.045em, balanced wrapping |
 | Article section | `clamp(1.55rem, 2.35vw, 2.2rem)` | 450 / 1.15 | −0.035em, balanced wrapping |
 | Body and article prose | 16px base, 1.0625rem article | 400 / 1.65 and 1.72 respectively | Normal base tracking, −0.01em for article paragraphs. Article prose becomes 1rem at 650px and below. |
-| Figure caption | 0.8125rem base, 0.875rem in Notes | 400 / 1.6 and 1.5 respectively | Sans serif. Keep the label close to the visual. |
+| Figure caption | 0.8125rem base, 0.875rem in both cases and Notes | 400 / 1.6 and 1.5 respectively | Sans serif. Keep the label close to the visual. |
 | Date | 0.9rem | 400 / 1.65 by default | Keep tabular dates on one line with −0.03em tracking. |
-| Short technical label | 12px | 600 / 1.65 by default | Use Inter with 1px tracking for Role, Engine, Tools, Project, material names, Credits and similar short labels. Preserve existing capitalization. |
-| Process step number | 12px | 600 / existing line height | Use Inter with `tabular-nums` to align the digits. |
+| Kinetica short technical label | 12px | 600 / 1.65 by default | Use Inter with 1px tracking for Role, Engine, Tools, Project, material names, Credits and similar short labels. Preserve existing capitalization. |
+| Kinetica process step number | 12px | 600 / existing line height | Use Inter with `tabular-nums` to align the digits. |
 
 Category labels such as **Motion & collision**, **Impact solver** and **Shader Graph** follow the short technical label rule. In Kinetica, metadata terms, micro labels and step numbers share 1px tracking and tabular figures. Keep their respective line heights of 1.65, 1.8 and 1.25.
 
-Homepage Notes titles use the body family, archive entry titles use serif, and the month label uses the body family at 600 with 0.07em tracking. Keep that distinction when matching the site. The Configurator uses a compact 13px/1.45 interface with tabular numbers and a Segoe UI, Arial, sans-serif stack. Its density suits repeated values and short controls.
+Homepage Notes entry titles use Inter at 500. Archive entry titles use Source Serif 4 at 450. Month labels use Inter at 600 with 0.07em tracking. A Notes article title with one project prefix and comma-separated phrases uses `clamp(1.8rem, 3.32vw, 3.14rem)` and wraps between phrases where possible. Keep complete words visible and let long titles wrap naturally.
+
+**Building Configurator only.** The Configurator uses a compact 13px/1.45 interface with tabular numbers and a Segoe UI, Arial, sans-serif stack. Its density suits repeated values and short controls.
 
 ## Layout and spacing
 
-**Established.** Establish a shared outer edge, then decide which element may cross the interior columns. Let the image occupy the larger span. Align its explanation with an edge or baseline visible in the image area. Keep related values close, separate changes of subject more generously and give a new chapter enough space to read as a new chapter.
+**Established.** Establish a shared outer edge, then decide which element may cross the interior columns. Give the image the larger span when it carries the main observation. Align the explanation with an edge or baseline visible in the image area. A parameter editor may need that room for controls and a working view together. Keep related values close, separate changes of subject more generously and give a new chapter enough space to read as a new chapter.
 
 **Application-specific web layout**
 
@@ -133,11 +154,35 @@ Homepage Notes titles use the body family, archive entry titles use serif, and t
 | Confluence case | The Anton title and right-aligned Source Serif 4 italic subtitle in Accent share a baseline across two six-track spans. Below, the Building 01 sunset view occupies eight tracks and the introduction four. | At 1100px and below use seven tracks for the image and five for copy. At 900px and below stack the image above the copy. The title and subtitle keep their separate spans until they stack at 650px and below. |
 | Development Notes | Month, date and entry form a reading path. Articles put contents beside the text. Previous and Next share equal columns with the target dates. | At 850px and below month groups stack and the contents rail disappears. At 650px and below dates stack with titles and neighboring articles stack in reading order. |
 
-The homepage introduction uses a 35ch measure on wide screens. About uses up to 54ch of serif prose. Disclosed Kinetica paragraphs can use their entire available width. These choices respond to the content. The project grid, section padding and breakpoints belong to the website. There is no universal spacing increment or slide grid implied by these values.
+The homepage introduction uses a 35ch measure on wide screens. About uses up to 54ch of serif prose at `clamp(1.0625rem, 1.55vw, 1.375rem)` with 1.55 line height. At 850px and below its heading stacks above the text. The separate authorship page uses the article hierarchy and a 72ch summary limit. Its 1:2 section grid also stacks at 850px.
+
+Disclosed Kinetica paragraphs can use their entire available width. These choices respond to the content. The project grid, section padding and breakpoints belong to the website. There is no universal spacing increment or slide grid implied by these values.
+
+### Confluence case layout
+
+**Application-specific.** Use the [Confluence stylesheet](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/a40554f2e112ef8c0e425b9f298a638d7e1663bf/Dist/confluence.css) with the case template. The corresponding tokens live under `applicationSpecific.portfolio.confluence`. These measures describe the case study only. Its homepage preview has a separate breakpoint.
+
+- **Rhythm.** Chapter bands use `clamp(44px, 5.5vw, 84px)` of block padding. Use `clamp(24px, 4vw, 62px)` between related views and `clamp(17px, 2vw, 30px)` for a closer step inside a group. Body copy starts at 1.0625rem / 1.68 with a 68ch limit. The limit lifts at 900px and the base size becomes 1rem at 650px. Opening copy reaches 1rem at 1100px.
+- **Media.** Standard views split five tracks of copy and seven of media. Reversed views put the seven first. Showcase pairs four tracks of explanation with eight of media on Ink. Wall Kit takes the same split on Panel and spans full rows at 1100px and below. At 900px and below the ordinary views follow source order in one column.
+- **Comparison.** Before and after share a 1px Line seam and equal widths. The separate variant and result use an 8:15 split for different source proportions. Both pairs stack at 850px and below. Keep the opening overview borderless and retain the frame around captioned evidence.
+- **Compact title.** At 650px and below the display line uses `min(16vw, 5.6rem)` and the italic line uses `min(6.5vw, 2.25rem)`. The shared homepage masthead sizes do not apply here.
 
 ## Components and interaction
 
 **Established.** Give the main action a clear place in the reading sequence. Identify secondary destinations in words. Distinguish persistent selection from temporary hover, keep keyboard focus visible and preserve the meaning of each action when motion is disabled.
+
+### Identify the role before styling
+
+**Established.** Name the function before choosing a color. A reader should be able to tell what can be activated, what is current and what is being described. The following examples are **Application-specific**.
+
+| Role | Portfolio example | Decision |
+| --- | --- | --- |
+| Static label | Kinetica material name or Confluence chapter label | Describe the adjacent content. Confluence uses Inter at 0.9rem / 1.5, weight 600, in Accent on Paper, Accent Strong on Panel or Sky on Ink. Keep labels outside the tab order. |
+| Action | Development Notes heading or a disclosure summary | Use a real link for a destination and a native summary for expansion. Retain the visible focus cue even where the resting text resembles a label. |
+| Status | Completed study or In development | State the condition in words. The homepage uses 0.95rem Inter at 400, pale blue on Ink or Accent Strong on Panel. A status does not imply selection. |
+| Editorial emphasis | The italic second line on a case opening | Let alignment and contrast complete the title. Blue alone carries no promise of interaction. |
+
+A new visual distinction between labels and links still needs [review](#proposed-web-treatments). Preserve the actual semantics of existing examples.
 
 **Application-specific web behavior** follows the [interaction grammar](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#visual-interaction-grammar).
 
@@ -147,7 +192,7 @@ The homepage introduction uses a 35ch measure on wide screens. About uses up to 
 - **Technical disclosures.** Use a descriptive native summary, a plus or minus marker and a focusable, named scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
 - **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Local clips are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/external-video.mjs) loads on activation.
 
-**Application-specific web motion.** The [homepage sequence](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-motion.mjs) and its CSS use a 500ms entrance from 12px below, with delays of 0, 80 and 160ms. Sections reveal their text groups once over 420ms from 8px below. Both use `cubic-bezier(.22, .65, .28, 1)`. Link text and background colors transition over 180ms with ease-out, except in the case study contents bars. Keep the media, its controls and section edges stationary. The reading order survives with scripting off. Reduced motion skips the entrances and reveals.
+**Application-specific web motion.** The [homepage sequence](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-motion.mjs) and its CSS use a 500ms entrance from 12px below, with delays of 0, 80 and 160ms. Sections reveal their text groups once over 420ms from 8px below. Both use `cubic-bezier(.22, .65, .28, 1)`. With no reduced-motion preference, link text and background colors transition over 180ms with ease-out, except in the case study contents bars. Keep the media, its controls and section edges stationary. The reading order survives with scripting off. Reduced motion skips the entrances and reveals.
 
 **Application-specific tool behavior.** Persistent modes and selected items can use a filled surface, edge and icon. Compact controls and tabular values leave space for the working view. Keep controls grouped by task and retain feedback for keyboard operation. A tool's selection fill is too strong for the Portfolio's ordinary navigation.
 
@@ -170,6 +215,8 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 
 **Main navigation.** The homepage tracks Work, Notes, About and Contact with `aria-current="location"`, starting with Work. Follow the last section to reach the viewport midpoint, even under reduced motion. At the bottom, honor a visible requested destination or default to Contact. Child pages mark their parent with `aria-current="true"`. Both case studies belong to Work, the archive and articles to Notes, and the authorship statement to About. The 404 page has no current item.
 
+**Notes contents.** On wide article pages the side rail sticks 22px from the top. Links use Muted at 0.94rem and weight 400, with Accent on hover and keyboard focus. They jump to sections without a tracked chapter state. The rail disappears at 850px and below.
+
 **Case study sections.** Give the chapter navigation its own “Case study sections” label and use native fragment links. The [reading position tracker](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/case-contents.mjs) updates the chapter independently of the header. Preserve keyboard focus and native history navigation.
 
 - **Reading position.** Set `aria-current="location"` on at most one chapter. Use the last chapter or linked subsection whose top has reached the scroll padding, allowing 1px for rounding. At the page bottom use the final boundary. Include linked subsections such as [Wall Kit](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#wall-kit). Clear the selection before the first chapter and in unlisted sections such as [Reflection](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#reflection).
@@ -189,6 +236,8 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 
 **Application-specific.** Portfolio covers and local video frames use full 16:9 sources. Technical illustrations retain their native proportions. Fit ordinary views, constrain tall diagrams and allow horizontal inspection only for a designated wide figure. Keep neighboring text within the page width. For a comparison under one caption, use two equal-size sources touching across one 1px Line seam. At 850px and below, the same seam runs horizontally between stacked views. Separately captioned figures retain their own frames. See the [Notes media formats](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#development-notes).
 
+**Inspection in the Portfolio.** A narrow technical figure can offer the complete overview and a native disclosure for horizontal inspection. The Notes technical figure hides its closed disclosure at a container width of 900px or more. The Confluence draft does so at 1200px. These are container widths, independent of viewport breakpoints. Preserve the summary, named scroll region and caption at small sizes.
+
 ## Cross-media application
 
 | Medium | Status | Carry the identity into the task |
@@ -202,11 +251,25 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 | Building System T1 video | Application-specific | [Match + Wave and Spiral E](MOTION.md#selected-references) demonstrate spatial continuity, caption timing and assembly pacing. |
 | New motion treatments | Proposed | Test [experimental variants](MOTION.md#experiments) in the intended medium before adoption. |
 
+### Proposed web treatments
+
+**Proposed.** These are review questions for future work. Keep them out of default tokens and production assumptions. Test with representative material at wide and narrow widths and record the author's decision for each use.
+
+| Candidate | Evidence needed for acceptance |
+| --- | --- |
+| Media sizes based on visible height | Compare short and tall viewports, landscape phones and zoomed text. Show that the key detail, its caption and a way to continue remain discoverable without cropping. |
+| Lightbox | Demonstrate a real legibility gain over the existing inline view. Verify keyboard entry, focus containment, Escape, return to the trigger and an accessible fallback. |
+| Before / After Slider | Show aligned inputs, persistent labels and keyboard and touch operation. Verify that a static pair still communicates the difference without dragging. |
+| State Switcher | Identify the selected state in text and programmatically. Keep framing and labels stable, and make all results available without pointer input. |
+| Interactive Diagram | Identify a relationship that the static figure leaves unclear. Check focus order, touch targets and a text or static equivalent for every path. |
+| WebGL building configurator demo | Evaluate loading cost, device support, input and a non-WebGL fallback on approved public material. The existing tool supplies a design example only. A public demo requires separate authorization. |
+| New distinction between static headings and links | Ask readers to identify actions before hovering. Verify contrast, keyboard focus and touch discovery without relying on hue or changing existing semantics. |
+
 ### From composition to motion
 
 On a page, a shared edge aligns an image with its explanation. Across a cut, a recognizable outline lets the viewer find the same part again. The Ink field and Sky contour in [Wave](MOTION.md#wave) give the caption a stable reading position as the image changes. Its curve identifies the lower third and separates the layers.
 
-Use [MOTION.md](MOTION.md) for video components, annotations and review. The [web interaction timings](#components-and-interaction) describe browser behavior only.
+Use [MOTION.md](MOTION.md) for video components, annotations and review. The [web interaction timings](#components-and-interaction) describe browser behavior only. Respect reduced motion in the host page. Keep video reading holds and reversible Wave timing independent of CSS transitions and player controls.
 
 ## Usage examples
 
