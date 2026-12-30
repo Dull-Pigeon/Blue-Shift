@@ -34,7 +34,7 @@ Use these decisions to apply the established principles. The [drawing study](Ref
 
 ### Implementation history and precedence
 
-**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. For the Portfolio measurements below use the [reviewed implementation at a40554f](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a40554f2e112ef8c0e425b9f298a638d7e1663bf). Links to main and live pages are for navigation and may change. Check later revisions separately before adopting them.
+**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. For earlier layout and typography measurements see the [reviewed implementation at a40554f](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a40554f2e112ef8c0e425b9f298a638d7e1663bf). For interaction, motion and control styling, the [published Portfolio at a4f09bb](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a4f09bb932e7b663ffb7c33f06a9aa1110a0af16) takes precedence. Links to main and live pages are for navigation and may change. Check later revisions separately before adopting them.
 
 Use `established` for shared values. Within `applicationSpecific.portfolio`, start with the shared role and check the page, surface, state and active media query for an override. For example, `typography.sectionHeading` covers the homepage Notes and About headings. The smaller `home.selectedWorkHeading` identifies the work section above the projects. A new project can share that hierarchy without using either size or the website grid.
 
@@ -69,7 +69,7 @@ Calculated from opaque sRGB colors using relative luminance and the ratio of lig
 | Line | 1.63:1 | 1.50:1 | 8.42:1 | On light surfaces, keep it supplementary to grouping and labels. |
 | Paper | — | 1.08:1 | 13.69:1 | Inverse reading text. |
 
-**Portfolio only.** Accent on Panel measures 4.46:1, below the ordinary-text target. Use Accent Strong (`--accent-strong`, `#2166AF`, 4.80:1 on Panel) for the Confluence progress line, Kinetica material names, the Notes archive return link and the About authorship link. On Panel, the Kinetica contents bar also uses Accent Strong for the current chapter and for hover or keyboard focus on other chapters. This local value lives in `applicationSpecific.portfolio.color.accentStrong`. Keep the seven primitives unchanged.
+**Portfolio only.** Accent on Panel measures 4.46:1, below the ordinary-text target. Use Accent Strong (`--accent-strong`, `#2166AF`, 4.80:1 on Panel) for the Confluence progress line, the Notes archive return link and the About authorship link. On Panel, the Kinetica contents bar also uses Accent Strong for the current chapter and for hover or keyboard focus on other chapters. This local value lives in `applicationSpecific.portfolio.color.accentStrong`. Keep the seven primitives unchanged.
 
 Use Accent for ordinary emphasis on Paper and for large headings such as About on Panel. On Ink use Sky for emphasis and Paper for sustained reading. Test the painted surface again when a bar or overlay moves. The [AI authorship link](https://dull-pigeon.github.io/Technical-Art-Portfolio/about/authorship/) has no resting underline. On hover or `:focus-visible` its text changes to `#0C4862`. Keyboard focus also adds the Accent outline. Check overlaid text against the changing image behind it.
 
@@ -148,7 +148,7 @@ Homepage Notes entry titles use Inter at 500. Archive entry titles use Source Se
 | --- | --- | --- |
 | Shared frame | Centered header, main and footer with a 1520px maximum **including** inline padding. Each side uses `clamp(20px, 4.5vw, 72px)`. Section colors extend beyond this frame. | Padding is 64.8px per side at 1440px and 20px at 375px. Let navigation wrap when needed. |
 | Homepage | Twelve equal tracks with `clamp(12px, 1.6vw, 24px)` gaps. The lead begins on track 1, italic phrase on 3 and introduction on 9. | At 850px and below the introduction moves under the headline. At 650px and below the two headline sizes use the compact expressions in the tokens. |
-| Kinetica homepage preview | The vertical title occupies two tracks and the moving image occupies ten. The description and action align below the image. | At 650px and below, stack the full-width cover, horizontal title, copy and action. |
+| Kinetica homepage preview | The vertical title occupies two tracks and the moving image occupies ten. The description and action align below the image. When viewport height limits the video, center the entire group within `calc(195svh + 3rem)`. Keep the section heading and rule at full frame width. | At 650px and below, stack the full-width cover, horizontal title, copy and action. |
 | Confluence homepage preview | A right-aligned italic title spans the grid above nine tracks of imagery and three tracks of copy. Each copy track has a 4.25rem minimum. | Keep this split at 768px. Below 768px, stack the full-width cover, left-aligned title, copy and action. |
 | Kinetica case | The opening and comparison layouts pair a narrow explanation with wide media, reversing the media side for the weapon comparison. Most chapters use `clamp(44px, 5.5vw, 84px)` block padding. Many paragraphs are capped at 69ch. | Media stacks at 900px and below. The contents bar wraps and stops sticking at 650px. |
 | Confluence case | The Anton title and right-aligned Source Serif 4 italic subtitle in Accent share a baseline across two six-track spans. Below, the Building 01 sunset view occupies eight tracks and the introduction four. | At 1100px and below use seven tracks for the image and five for copy. At 900px and below stack the image above the copy. The title and subtitle keep their separate spans until they stack at 650px and below. |
@@ -164,7 +164,7 @@ Disclosed Kinetica paragraphs can use their entire available width. These choice
 
 - **Rhythm.** Chapter bands use `clamp(44px, 5.5vw, 84px)` of block padding. Use `clamp(24px, 4vw, 62px)` between related views and `clamp(17px, 2vw, 30px)` for a closer step inside a group. Body copy starts at 1.0625rem / 1.68 with a 68ch limit. The limit lifts at 900px and the base size becomes 1rem at 650px. Opening copy reaches 1rem at 1100px.
 - **Media.** Standard views split five tracks of copy and seven of media. Reversed views put the seven first. Showcase pairs four tracks of explanation with eight of media on Ink. Wall Kit takes the same split on Panel and spans full rows at 1100px and below. At 900px and below the ordinary views follow source order in one column.
-- **Comparison.** Before and after share a 1px Line seam and equal widths. The separate variant and result use an 8:15 split for different source proportions. Both pairs stack at 850px and below. Keep the opening overview borderless and retain the frame around captioned evidence.
+- **Comparison.** The Floor 03 comparison starts as a static pair and becomes a draggable reveal when scripting is available. The separate variant and result use an 8:15 split for different source proportions. Static pairs stack at 850px and below. Keep the opening overview borderless and retain the frame around captioned evidence.
 - **Compact title.** At 650px and below the display line uses `min(16vw, 5.6rem)` and the italic line uses `min(6.5vw, 2.25rem)`. The shared homepage masthead sizes do not apply here.
 
 ## Components and interaction
@@ -177,22 +177,36 @@ Disclosed Kinetica paragraphs can use their entire available width. These choice
 
 | Role | Portfolio example | Decision |
 | --- | --- | --- |
-| Static label | Kinetica material name or Confluence chapter label | Describe the adjacent content. Confluence uses Inter at 0.9rem / 1.5, weight 600, in Accent on Paper, Accent Strong on Panel or Sky on Ink. Keep labels outside the tab order. |
+| Static label | Kinetica material name or Confluence chapter label | Use Muted on light fields. Confluence uses Panel on Ink. Its labels use Inter at 0.75rem, weight 600, with 1px tracking. Keep static text outside the tab order. |
 | Action | Development Notes heading or a disclosure summary | Use a real link for a destination and a native summary for expansion. Retain the visible focus cue even where the resting text resembles a label. |
 | Status | Completed study or In development | State the condition in words. The homepage uses 0.95rem Inter at 400, pale blue on Ink or Accent Strong on Panel. A status does not imply selection. |
 | Editorial emphasis | The italic second line on a case opening | Let alignment and contrast complete the title. Blue alone carries no promise of interaction. |
 
-The [proposed distinction between labels and links](#proposed-web-treatments) concerns visual cues. A label still describes content and a link still leads to a destination.
+Static technical labels, explanatory copy and chapter numbers should read as information. Keep link feedback exclusive to actions. An italic headline or a project status can still use emphasis color when its position and type make the role clear.
 
-**Application-specific web behavior** follows the [interaction grammar](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#visual-interaction-grammar).
+### Interaction grammar
+
+**Established.** A persistent state answers “where am I?” Hover previews an available action, focus identifies the keyboard target and a press acknowledges input immediately. Make each cue readable while another is present.
+
+| Role | Feedback |
+| --- | --- |
+| Site or chapter navigation | Emphasize the current destination with color and a slight increase in visual weight. Keep the baseline, letter positions and adjacent links fixed. Use `aria-current` and a visible focus outline. Leave out the underline. |
+| Mutually exclusive views | Pair emphasis color with a rule beneath the selected horizontal label. For vertical stages, emphasize the number and title beside a vertical marker. Expose the selection programmatically. Move the marker independently of layout between neighbors. Fade it across columns or skipped positions. |
+| Actions | Give the primary action a filled button and secondary destinations clear link text. Omit decorative arrows. Prefer familiar Play, Pause and Replay symbols with accessible names, optical centering, generous targets and keyboard activation. |
+| Disclosure | Center a plus or minus beside the heading. Keep the entire summary operable with native keyboard behavior and no hover fill. Reserve the plus for disclosure. Use explicit labels for image width changes and navigation. |
+| Playback and editing | Keep the player frame, control strip and surrounding layout stable. Remember each film’s position independently. Let a drag, drawing stroke or keystroke take control immediately, even during a transition. |
+
+### Portfolio controls
+
+**Application-specific.** See the [published interaction grammar](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/a4f09bb932e7b663ffb7c33f06a9aa1110a0af16/README.md#visual-interaction-grammar). The personal L and the three-storey editor mark belong to their respective applications. Neither serves as a Blue Shift logo.
 
 - **Secondary links.** Use 1rem at 600. Blue links on light fields change to `#0C4862` on hover or keyboard focus. Linked titles keep their own typography. The top Notes link leads to the homepage list. Its heading opens the archive.
-- **Focus and selection.** Links and summaries normally have a 3px solid focus outline with 6px offset. Use the local inset or contrasting outline on media and dark fields. The 2px image highlight accompanies keyboard focus. Keep focus visible even where hover only changes text color. Text selection, the active page and a selected object in an editor are separate states.
+- **Focus and selection.** Links normally have a 3px solid focus outline with 6px offset. Disclosure summaries use a 3px inset outline. Use the local inset or contrasting outline on media and dark fields. The 2px image highlight accompanies keyboard focus. Keep focus visible even where hover only changes text color. Text selection, the active page and a selected object in an editor are separate states.
 - **Surfaces and rules.** Use a continuous section field for a change of subject and a 1px rule for adjacent entries. The footer places Contact opposite a GitHub mark and label in a 1px Panel outline with an 8px radius. Below its rule, the signature and Back to top flank an independently centered descriptor, hidden at 560px and below. The badge radius belongs to this component.
-- **Technical disclosures.** Use a descriptive native summary, a plus or minus marker and a focusable, named scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
-- **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Local clips are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/external-video.mjs) loads on activation.
+- **Technical disclosures.** Use a native summary in Inter at 1rem and 600, with a 56px minimum height. Let wrapped labels grow. Center the geometric marker and keep the horizontal stroke fixed. Provide a named, focusable scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
+- **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Kinetica previews are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/external-video.mjs) loads on activation.
 
-**Application-specific web motion.** The [homepage sequence](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-motion.mjs) and its CSS use a 500ms entrance from 12px below, with delays of 0, 80 and 160ms. Sections reveal their text groups once over 420ms from 8px below. Both use `cubic-bezier(.22, .65, .28, 1)`. With no reduced-motion preference, link text and background colors transition over 180ms with ease-out, except in the case study contents bars. Keep the media, its controls and section edges stationary. The reading order survives with scripting off. Reduced motion skips the entrances and reveals.
+**Assembly.** Keep a separate playback bar below the film. The selected film has a 2px Accent underline. Stage numbers change from Muted to Accent with the selected title. The title gains a 0.028em stroke while the description stays Muted. Leave the number’s stroke unchanged. Use `aria-pressed` for both choices. Fit the left rule to the actual row height with 12px clear at each end, 3px wide in the single list and 2px in the compact grid. Prepare the second poster at low priority. Load video on demand.
 
 **Application-specific tool behavior.** Persistent modes and selected items can use a filled surface, edge and icon. Compact controls and tabular values leave space for the working view. Keep controls grouped by task and retain feedback for keyboard operation. A tool's selection fill is too strong for the Portfolio's ordinary navigation.
 
@@ -209,7 +223,7 @@ Keep the text color through all states. Keyboard focus alone leaves the fill unc
 
 ### Portfolio navigation
 
-The header and both case studies use the same [navigation markup](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs). On Paper, show the current link in Accent at 700 without an underline. Other links use Ink at 600. Reserve the bold width with a hidden 700-weight copy of the label in the same grid cell. Keep one accessible link name and prevent neighboring links from shifting.
+The header and both case studies use the same [navigation markup](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs). On Paper, use Ink at 600. Keep visible text at 600 when current and apply Accent with a 0.026em text stroke and no underline. Reserve the bold width with a hidden 700-weight copy of the label in the same grid cell. Keep one accessible link name and prevent neighboring links from shifting.
 
 Hover and `:focus-visible` turn other links Accent and darken the current link to `#0C4862`. Retain a 3px Accent keyboard outline with a 6px offset in the header and zero offset in the contents bars. Links are at least 44px high. Header links are also at least 44px wide.
 
@@ -222,7 +236,29 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 - **Reading position.** Set `aria-current="location"` on at most one chapter. Use the last chapter or linked subsection whose top has reached the scroll padding, allowing 1px for rounding. At the page bottom use the final boundary. Include linked subsections such as [Wall Kit](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#wall-kit). Clear the selection before the first chapter and in unlisted sections such as [Reflection](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#reflection).
 - **Surface.** Confluence keeps a Paper bar. Kinetica uses Panel only while [Comparisons](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/kinetica/#comparisons) lies under the sticky bar’s midpoint. Elsewhere it uses Paper. On Panel use Accent Strong for the current item and for other links on hover or keyboard focus. The current link still darkens to `#0C4862` on hover or keyboard focus. Update chapter colors immediately.
 - **Anchors.** From 651px, Confluence uses a sticky bar and Kinetica enables sticking with JavaScript. Set top scroll padding to the measured sticky height plus 8px. Remeasure on resize and when the bar or content changes size. With a non-sticky bar, use the default 32px padding. At 650px and below the links wrap or form a grid in normal flow.
-- **Direct jumps.** Land immediately without scrolling through intervening chapters. Recheck the initial fragment after fonts load unless restoring a history entry. Refresh the current item on scroll, page display, fragment changes and history navigation. Keep links operable without scripting and tracking independent of motion preferences.
+- **Direct jumps.** Resolve the fragment natively. For a same-page navigation click, animate only the final approach described in [Web motion](#web-motion). Recheck the initial fragment after fonts load unless restoring a history entry. Refresh the current item on scroll, page display, fragment changes and history navigation. Keep links operable without scripting and tracking independent of motion preferences.
+
+### Web motion
+
+**Established.** Use color for feedback, rules for position, opacity for replacement and small movements for hierarchy. Let a single change lead. Keep direct manipulation immediate and local feedback shorter than page transitions. Preserve reading order, layout and access to controls throughout. Avoid replaying entrances, overriding scrolling or waiting for a flourish to finish. Support interruption, fast scrolling and reduced motion. Keep native links and readable content available without animation or scripting.
+
+**Application-specific.** These timings describe the [released Portfolio](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a4f09bb932e7b663ffb7c33f06a9aa1110a0af16/Dist). They apply to browser interactions only. For edited video and graphics use [Motion design](MOTION.md).
+
+| Interaction | Timing | Behavior |
+| --- | --- | --- |
+| Links and buttons | 120ms | Ease colors out. Press immediately. Chapter navigation changes color immediately. On fine pointers, hovering a project cover emphasizes its title and hovering the title outlines the cover. Keep both stationary. |
+| Disclosure | 140 / 160 / 240ms | Fade and scale the vertical stroke, fade short content and interpolate supported block sizes, respectively. Open large graphs directly. Retain native disclosure where interpolation is unavailable. |
+| Film change | 180ms | Fade the outgoing frame and move the underline, fading it if the labels wrap onto separate rows. |
+| Stage descriptions | 175ms total | Fade out over 80ms. Start the 110ms incoming fade at 65ms. Keep separators steady. |
+| Stage marker | 240 / 180ms | Move and resize between adjacent rows in one column. Fade in on a skip or column change. |
+| Before / After | 240ms | Animate button shortcuts only. Drag, touch and keyboard input take over instantly. Preserve the static pair as fallback. |
+| Page change | 300ms | Fade the old page over the new one only with native same-origin cross-document view transitions. Keep ordinary navigation, history and scroll restoration without a timed delay. |
+| Section headings | 360ms · 7px | Enter once during normal reading. Include project titles, Development Notes, About and main case headings. Skip initially visible headings, rapid scroll and fragment jumps. Keep text, evidence and controls available. |
+| Main titles | 500ms · 12px | Stagger the homepage display line, italic phrase and introduction at 0, 80 and 160ms. Give each case opening a single title entrance without a stagger. |
+| Fragment navigation | 480ms / 580ms | Use the longer approach for Back to top. Limit visible travel to 28% of viewport height. Respect sticky offsets. Stop on user input or resize. |
+| Embedded configurator | 120 / 180 / 200ms | Apply to tool colors, opening the expanded workspace and showing compact properties, respectively. Editing, undo and model updates stay immediate. |
+
+Both heading entrances use `cubic-bezier(.22, .65, .28, 1)`. Reduced motion skips nonessential transitions and leaves navigation tracking and manual playback available. The [tokens](tokens.json) retain the title and section values under `applicationSpecific.portfolio.home.motion`. Other browser timings live under `applicationSpecific.portfolio.webMotion`.
 
 ## Images and technical presentation
 
@@ -234,9 +270,9 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 4. Let a thin frame absorb the change from a light page to a dark editor capture. Keep the caption inside the frame, separated by a rule. Explain the observation in the caption and describe the visible evidence in the alternative text.
 5. Review public captures at native resolution and at delivery size. Remove sensitive information according to the [media privacy rules](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/AGENTS.md#screenshot-and-media-privacy). Hold an image if protecting privacy would change its technical meaning.
 
-**Application-specific.** Portfolio covers and local video frames use full 16:9 sources. Technical illustrations retain their native proportions. Fit ordinary views, constrain tall diagrams and allow horizontal inspection only for a designated wide figure. Keep neighboring text within the page width. For a comparison under one caption, use two equal-size sources touching across one 1px Line seam. At 850px and below, the same seam runs horizontally between stacked views. Separately captioned figures retain their own frames. See the [Notes media formats](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#development-notes).
+**Application-specific.** Portfolio covers and local video frames use full 16:9 sources. Technical illustrations retain their native proportions. Fit ordinary views, constrain tall diagrams and allow horizontal inspection only for a designated wide figure. Keep neighboring text within the page width. For a static comparison under one caption, use two equal-size sources touching across one 1px Line seam. At 850px and below, the same seam runs horizontally between stacked views. Separately captioned figures retain their own frames. See the [Notes media formats](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#development-notes).
 
-**Inspection in the Portfolio.** A narrow technical figure can offer the complete overview and a native disclosure for horizontal inspection. The Notes technical figure hides its closed disclosure at a container width of 900px or more. The Confluence figure showing the balcony plan and settings does so at 1200px. These are container widths, independent of viewport breakpoints. Preserve the summary, named scroll region and caption at small sizes.
+**Inspection in the Portfolio.** Keep ordinary images static. For wide technical evidence, preserve a readable minimum width inside a named, keyboard-focusable scrolling region. Use disclosure only to reveal additional content. Offer a separate “View full resolution” link for inspection. Use a [comparison slider](#web-motion) only when the two views share the same framing and scale. Keep the caption and static comparison available without scripting.
 
 ## Cross-media application
 
@@ -253,7 +289,7 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 
 ### Proposed web treatments
 
-**Proposed.** These treatments are experiments outside the default token set. Test each with representative material at wide and narrow widths.
+**Proposed.** These are proposals for broader use. The Portfolio already uses height limits, selected Before / After comparisons and film selectors in the contexts above. Wider adoption still requires review. Test each with representative material at wide and narrow widths.
 
 | Treatment | What to test |
 | --- | --- |
@@ -263,13 +299,13 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 | State Switcher | Identify the selected state in text and programmatically. Keep framing and labels stable, and make all results available without pointer input. |
 | Interactive Diagram | Identify a relationship that the static figure leaves unclear. Check focus order, touch targets and a text or static equivalent for every path. |
 | Interactive 3D viewer | Measure loading cost on representative devices. Check browser and device support, keyboard, pointer and touch input, and whether a fallback without WebGL preserves the essential views. |
-| New distinction between static headings and links | Ask readers to identify actions before hovering. Verify contrast, keyboard focus and touch discovery without relying on hue or changing existing semantics. |
+| Alternative cues for static headings and links | Test any departure from the [interaction grammar](#interaction-grammar) for contrast, keyboard use and touch discovery. |
 
 ### From composition to motion
 
 On a page, a shared edge aligns an image with its explanation. Across a cut, a recognizable outline lets the viewer find the same part again. The Ink field and Sky contour in [Wave](MOTION.md#wave) give the caption a stable reading position as the image changes. Its curve identifies the lower third and separates the layers.
 
-Use [MOTION.md](MOTION.md) for video components, annotations and review. The [web interaction timings](#components-and-interaction) describe browser behavior only. Respect reduced motion in the host page. Keep video reading holds and reversible Wave timing independent of CSS transitions and player controls.
+Use [MOTION.md](MOTION.md) for video components, annotations and review. The [web interaction timings](#web-motion) describe browser behavior only. Respect reduced motion in the host page. Keep video reading holds and reversible Wave timing independent of CSS transitions and player controls.
 
 ## Usage examples
 

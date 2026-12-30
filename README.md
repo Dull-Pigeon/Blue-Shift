@@ -17,6 +17,7 @@ Follow the fourth arch through the [visual reference](Reference/README.md) to se
 | Question | Reference |
 | --- | --- |
 | What should lead, how should it read, and what can change? | The [guidelines](GUIDELINES.md) cover visual decisions, measured contrast, examples and adaptations. |
+| How should a control respond? | [Interaction grammar](GUIDELINES.md#interaction-grammar) distinguishes a destination from a selected view. [Web motion](GUIDELINES.md#web-motion) records the Portfolio timings. |
 | How should a viewer follow a change? | The [motion guidelines](MOTION.md) cover Wave lower thirds, flat color transitions, Match, direct cuts and review at playback speed. |
 | Which values can I reuse? | The [token file](tokens.json) records the palette, semantic roles and application-specific parameters in plain JSON. |
 | What does the website actually render? | [Shared templates](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs), [base styles](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/styles.css), [Blue Shift styles](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home.css), [Kinetica](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/kinetica.css), [Confluence](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/confluence.css), [Notes](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/notes.css) and [About](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/about.css) define the cascade. |

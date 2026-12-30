@@ -28,7 +28,7 @@ On the dark field, one large view establishes the form. On the reading surface, 
 
 ## Controls
 
-The field name describes a value. A link moves the reader. A disclosure reveals the calculation in place. The outline identifies keyboard focus. In the opening above, bold blue identifies the current destination. These are separate states.
+The field name describes a value. A link moves the reader. A disclosure reveals the calculation in place. The outline identifies keyboard focus. In the opening above, the current link gains blue emphasis while its letters stay in place. Toggle the summary with Enter or Space. Its vertical stroke disappears while the horizontal one stays centered. These are separate states.
 
 ![An expanded disclosure with a visible focus outline, a text link and two Portfolio case study actions on contrasting surfaces.](controls.png)
 
@@ -38,7 +38,7 @@ A heading and an instruction need different emphasis. A comparison needs one sca
 
 ![Two paired examples compare title hierarchy with uniform emphasis and aligned plans with a misleading independent zoom.](review.png)
 
-Use a thin seam to join related views. A card around each view would interrupt the shared baseline. A static label needs no hover, focus or click behavior. A new styling convention for distinguishing labels and links remains [proposed](../GUIDELINES.md#proposed-web-treatments).
+Use a thin seam to join related views. A card around each view would interrupt the shared baseline. A static label needs no hover, focus or click behavior. See [Interaction grammar](../GUIDELINES.md#interaction-grammar) for the role of each cue and [Web motion](../GUIDELINES.md#web-motion) for the Portfolio timings.
 
 ## Local preview and maintenance
 
@@ -48,7 +48,7 @@ Edit the HTML once. Capture the rendered sections after the fonts load, with bro
 
 | Viewport in CSS pixels | Section and output |
 | --- | --- |
-| 1100 × 940 | Capture `#opening` as `overview.png`. Capture `#type`, `#color`, `#figures`, `#controls` and `#review` by section name. Open the disclosure with the keyboard and leave focus on its summary for the controls view. |
+| 1100 × 940 | Capture `#opening` as `overview.png`. Capture `#type`, `#color`, `#figures`, `#controls` and `#review` by section name. Open the disclosure with the keyboard and leave focus on its summary for the controls view. Wait for the marker and text to settle. Check that the current link keeps its position on both opening captures. |
 | 390 × 840 | Capture `#opening` as `mobile.png` and `#figures` as `mobile-figures.png`. |
 
 The PNGs preserve the exact type for Markdown readers without requiring web fonts or scripts. Keep the design rules in the [guidelines](../GUIDELINES.md) and the values in [tokens.json](../tokens.json).

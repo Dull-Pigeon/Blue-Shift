@@ -78,7 +78,7 @@ Check the composite on the brightest, darkest and busiest frames, then at phone 
 
 ### Wave timing
 
-In **Match + Wave**, the facade and plan share a balcony outline and neighboring bays. Match keeps the subject traceable while Wave names the change. The following values reproduce the lower third's timing and travel at **1920 × 1080, 60 fps**. The machine-readable values are in [tokens.json](tokens.json) under `applicationSpecific.buildingSystemT1.matchWave`. Portfolio [browser timings](GUIDELINES.md#components-and-interaction) apply only to the website.
+In **Match + Wave**, the facade and plan share a balcony outline and neighboring bays. Match keeps the subject traceable while Wave names the change. The following values reproduce the lower third's timing and travel at **1920 × 1080, 60 fps**. The machine-readable values are in [tokens.json](tokens.json) under `applicationSpecific.buildingSystemT1.matchWave`. Portfolio [browser timings](GUIDELINES.md#web-motion) apply only to the website.
 
 | Action | Frames at 60 fps | Elapsed time |
 | --- | ---: | ---: |
