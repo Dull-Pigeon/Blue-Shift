@@ -6,9 +6,9 @@ Blue Shift gives technical work two reading distances. Across a page, a condense
 
 | Status | How to use it |
 | --- | --- |
-| **Established** | Apply the approved principle or shared role in projects that adopt Blue Shift. |
+| **Established** | Apply the shared principle or role in projects that adopt Blue Shift. |
 | **Application-specific** | Use the recorded value or behavior to understand a particular surface. Check its fit before reusing it elsewhere. |
-| **Proposed** | Test with real material in the intended medium. Approval is still pending. |
+| **Proposed** | Treat this as an experiment. Test it with real material in the intended medium before considering it for wider use. |
 
 ## Design principles
 
@@ -30,7 +30,7 @@ Use these decisions to apply the established principles. The [drawing study](Ref
 4. **Choose the rhythm.** Keep related steps on one surface with a thin seam. Change the field when the task changes, for example from watching an assembly to inspecting a plan. On a phone, keep each qualification beside its image and preserve the comparison order.
 5. **Decide whether an action helps.** If two stills answer the question, show both. If implementation detail interrupts the main result, put it behind a named disclosure. Keep conclusions and caveats visible before interaction.
 6. **Protect the observation.** Put expression in the type, framing and pace. Keep camera, crop, units and scale comparable. If framing must differ, identify each view and describe what can still be inferred.
-7. **Review the scope.** Test the decision with a second, materially different task. Record what transfers, what breaks, keyboard behavior and small-screen evidence. Keep it local until the author approves a shared rule.
+7. **Review the scope.** Test the decision with a second, materially different task. Record what transfers, what breaks, keyboard behavior and small-screen evidence. Keep the solution application-specific until it proves useful across projects.
 
 ### Implementation history and precedence
 
@@ -85,7 +85,7 @@ The [homepage actions](#portfolio-actions) use Ink on `#C5E5F6` for Kinetica (11
 | Current selection | A pale blue fill with a stronger edge, or an inverse mark for the active mode | Keep selection distinguishable from hover, focus and validity. |
 | Functional categories | Use local keys and labels for the kinds of elements in a view | A category describes what an item is. A status describes what happened. Keep the two readings independent. |
 
-The tool observations come from a read-only review of its stylesheet and documentation. The [published example](https://dull-pigeon.github.io/Technical-Art-Portfolio/notes/confluence-a-building-in-two-metre-bays/) shows the working view. No cross-project category palette has been established.
+These examples reflect the Building Configurator’s stylesheet and documented interface behavior. The [published example](https://dull-pigeon.github.io/Technical-Art-Portfolio/notes/confluence-a-building-in-two-metre-bays/) shows the working view. Category colors are specific to the tool.
 
 ## Typography
 
@@ -182,7 +182,7 @@ Disclosed Kinetica paragraphs can use their entire available width. These choice
 | Status | Completed study or In development | State the condition in words. The homepage uses 0.95rem Inter at 400, pale blue on Ink or Accent Strong on Panel. A status does not imply selection. |
 | Editorial emphasis | The italic second line on a case opening | Let alignment and contrast complete the title. Blue alone carries no promise of interaction. |
 
-A new visual distinction between labels and links still needs [review](#proposed-web-treatments). Preserve the actual semantics of existing examples.
+The [proposed distinction between labels and links](#proposed-web-treatments) concerns visual cues. A label still describes content and a link still leads to a destination.
 
 **Application-specific web behavior** follows the [interaction grammar](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#visual-interaction-grammar).
 
@@ -236,7 +236,7 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 
 **Application-specific.** Portfolio covers and local video frames use full 16:9 sources. Technical illustrations retain their native proportions. Fit ordinary views, constrain tall diagrams and allow horizontal inspection only for a designated wide figure. Keep neighboring text within the page width. For a comparison under one caption, use two equal-size sources touching across one 1px Line seam. At 850px and below, the same seam runs horizontally between stacked views. Separately captioned figures retain their own frames. See the [Notes media formats](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/README.md#development-notes).
 
-**Inspection in the Portfolio.** A narrow technical figure can offer the complete overview and a native disclosure for horizontal inspection. The Notes technical figure hides its closed disclosure at a container width of 900px or more. The Confluence draft does so at 1200px. These are container widths, independent of viewport breakpoints. Preserve the summary, named scroll region and caption at small sizes.
+**Inspection in the Portfolio.** A narrow technical figure can offer the complete overview and a native disclosure for horizontal inspection. The Notes technical figure hides its closed disclosure at a container width of 900px or more. The Confluence figure showing the balcony plan and settings does so at 1200px. These are container widths, independent of viewport breakpoints. Preserve the summary, named scroll region and caption at small sizes.
 
 ## Cross-media application
 
@@ -248,21 +248,21 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 | Technical documentation and PDF | Proposed | Use the serif hierarchy for sections, sans serif for procedures and aligned values for settings. Keep figures with their captions across page breaks. Check at final print size and in grayscale. |
 | Presentation slides | Proposed | Put a short claim on one edge and the evidence on the other. Move the detailed graph to its own slide when it becomes illegible from the back of the room. |
 | Technical demonstrations and motion graphics | Established | Carry the visual hierarchy through time. [Choose a treatment](MOTION.md#choose-a-treatment) for the subject, change of view or comparison. |
-| Building System T1 video | Application-specific | [Match + Wave and Spiral E](MOTION.md#selected-references) demonstrate spatial continuity, caption timing and assembly pacing. |
+| Building System T1 Showcase | Application-specific | [Match + Wave](MOTION.md#wave-timing) demonstrates spatial continuity and caption timing. [Orbiting Assembly](MOTION.md#orbiting-assembly) shows how the camera slows as assembly accelerates. |
 | New motion treatments | Proposed | Test [experimental variants](MOTION.md#experiments) in the intended medium before adoption. |
 
 ### Proposed web treatments
 
-**Proposed.** These are review questions for future work. Keep them out of default tokens and production assumptions. Test with representative material at wide and narrow widths and record the author's decision for each use.
+**Proposed.** These treatments are experiments outside the default token set. Test each with representative material at wide and narrow widths.
 
-| Candidate | Evidence needed for acceptance |
+| Treatment | What to test |
 | --- | --- |
 | Media sizes based on visible height | Compare short and tall viewports, landscape phones and zoomed text. Show that the key detail, its caption and a way to continue remain discoverable without cropping. |
 | Lightbox | Demonstrate a real legibility gain over the existing inline view. Verify keyboard entry, focus containment, Escape, return to the trigger and an accessible fallback. |
 | Before / After Slider | Show aligned inputs, persistent labels and keyboard and touch operation. Verify that a static pair still communicates the difference without dragging. |
 | State Switcher | Identify the selected state in text and programmatically. Keep framing and labels stable, and make all results available without pointer input. |
 | Interactive Diagram | Identify a relationship that the static figure leaves unclear. Check focus order, touch targets and a text or static equivalent for every path. |
-| WebGL building configurator demo | Evaluate loading cost, device support, input and a non-WebGL fallback on approved public material. The existing tool supplies a design example only. A public demo requires separate authorization. |
+| Interactive 3D viewer | Measure loading cost on representative devices. Check browser and device support, keyboard, pointer and touch input, and whether a fallback without WebGL preserves the essential views. |
 | New distinction between static headings and links | Ask readers to identify actions before hovering. Verify contrast, keyboard focus and touch discovery without relying on hue or changing existing semantics. |
 
 ### From composition to motion

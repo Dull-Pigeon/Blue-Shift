@@ -1,6 +1,6 @@
 # Blue Shift motion design
 
-[Overview](README.md) · [Visual guidelines](GUIDELINES.md) · [Choose a treatment](#choose-a-treatment) · [Wave timing](#wave-timing) · [Spiral E](#spiral-e) · [Regression checklist](#regression-checklist)
+[Overview](README.md) · [Visual guidelines](GUIDELINES.md) · [Choose a treatment](#choose-a-treatment) · [Wave timing](#wave-timing) · [Orbiting Assembly](#orbiting-assembly) · [Regression checklist](#regression-checklist)
 
 Follow one balcony from a facade to a plan. Can the viewer find it again, see which setting changed and recognize the result on the building? The first viewing at normal speed should answer all three questions.
 
@@ -37,7 +37,7 @@ Adjust the anchor, width or local movement to clear controls, subtitles, safe ma
 
 Use a shape with visible area and a distinct edge. Start with the [Blue Shift palette](GUIDELINES.md#color-system). Blue and white fields can slide across one another or reveal the next view through a mask. A curved edge can echo Wave. Choose a direction that follows the spatial relationship between shots. Keep the foreground and background legible through any feathering or opacity change.
 
-Remove glow independently of the shape. Preserve the field's area, curvature, direction, timing and layer order. Avoid neon sweeps, bloom, energy beams, particle trails, lens flares, decorative scans and multiple lines crossing the subject.
+The field’s area, curvature, direction, timing and layer order carry the transition. Avoid neon sweeps, bloom, energy beams, particle trails, lens flares, decorative scans and multiple lines crossing the subject.
 
 ### Match
 
@@ -74,7 +74,7 @@ Check the composite on the brightest, darkest and busiest frames, then at phone 
 
 ## Selected references
 
-**Application-specific.** Project Confluence's Building System T1 is the first video application of Blue Shift. The author selected Match + Wave and Spiral E as design references. Final acceptance of the complete T1 film remains pending. Start with these examples when the task fits and adapt their values to the medium.
+**Application-specific.** Project Confluence’s [Building System T1 Showcase](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#showcase) is the first video application of Blue Shift. [Match + Wave](#wave-timing) connects two views of the same edit. [Orbiting Assembly](#orbiting-assembly) changes the camera’s pace as the building takes shape. The timings below describe these examples. Adapt them to the reading time and scale of each new sequence.
 
 ### Wave timing
 
@@ -103,7 +103,7 @@ The background settles at frame offset 36 and the lettering at 46. On exit the l
 
 At a new frame rate, preserve elapsed time. Multiply each original boundary by the target fps divided by 60 and round once at the end. Recompute intervals from those boundaries to avoid accumulating rounding errors. At 30 fps the lettering starts at offset 6, the background settles at 18 and the entrance ends at 23. At other resolutions, scale offsets with the composition and check visual weight and safe margins again.
 
-### Spiral E
+### Orbiting Assembly
 
 The **22.5 s, 1080p60** assembly study starts with an orbit following the units as they settle around the ground floor. As the first residential floor appears, ease toward a three-quarter view. Accelerate assembly on the upper floors while slowing the camera. Finish on a steady view of the whole building.
 
@@ -126,9 +126,9 @@ Each production decides its music, use of sound effects, running time and balanc
 
 ## Preserve the design
 
-**Established.** For a simpler edit, first remove redundant decoration, stagger competing movements and reduce unnecessary emphasis. A request for less glow changes only the light effects. A request for fewer highlights leaves chapter identity, Wave and the flat fields intact. Never silently replace an approved component during routine revisions.
+**Established.** Preserve the defining shapes, timing and visual hierarchy of each transition when reducing glow or secondary emphasis. Remove redundant decoration and stagger competing movements so the change of chapter remains clear.
 
-Adapt local parameters to the medium while keeping the defining features. For a core change, explain the reason, impact and alternatives separately and obtain the author's approval before replacing the design. Review any local solution across projects before promoting it.
+Wave keeps its crest, layered fields and reversible sequence. Flat color transitions keep their area, curved or straight edges and direction of travel. Adjust scale and timing to suit the medium while preserving the order in which viewers see the subject, read the label and recognize the next view.
 
 ### Regression checklist
 
