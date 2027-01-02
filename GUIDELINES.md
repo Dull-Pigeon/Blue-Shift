@@ -34,7 +34,7 @@ Use these decisions to apply the established principles. The [drawing study](Ref
 
 ### Implementation history and precedence
 
-**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. For earlier layout and typography measurements see the [reviewed implementation at a40554f](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a40554f2e112ef8c0e425b9f298a638d7e1663bf). For interaction, motion and control styling, the [published Portfolio at 306d007](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/306d00738ddafe0215f75a9053004745167f3a41) takes precedence. Links to main and live pages are for navigation and may change. Check later revisions separately before adopting them.
+**Application-specific.** The [Portfolio redesign](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/d8f70b055c03941875faa5ce62b90ca8d7d8a460) established the current web composition. A [later comparison revision](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/commit/bec75fbe681dc8010499791c6b3786f0df8aeb3d) tightened the presentation of paired evidence. For earlier layout and typography measurements see the [reviewed implementation at a40554f](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/a40554f2e112ef8c0e425b9f298a638d7e1663bf). For interaction, motion and control styling, the [published Portfolio at 306d007](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/tree/306d00738ddafe0215f75a9053004745167f3a41) takes precedence. The [Notes contents](#notes-contents) specification extends that baseline. Links to main and live pages are for navigation and may change. Check later revisions separately before adopting them.
 
 Use `established` for shared values. Within `applicationSpecific.portfolio`, start with the shared role and check the page, surface, state and active media query for an override. For example, `typography.sectionHeading` covers the homepage Notes and About headings. The smaller `home.selectedWorkHeading` identifies the work section above the projects. A new project can share that hierarchy without using either size or the website grid.
 
@@ -186,7 +186,7 @@ Static technical labels, explanatory copy and chapter numbers should read as inf
 
 ### Interaction grammar
 
-**Established.** A persistent state answers “where am I?” Hover previews an available action, focus identifies the keyboard target and a press acknowledges input immediately. Make each cue readable while another is present.
+**Established.** Current Location Navigation shows where the reader is. Content Selection shows which view or playback position is active. Hover previews an available action, focus identifies the keyboard target and a press acknowledges input immediately. Make each cue readable while another is present.
 
 | Role | Feedback |
 | --- | --- |
@@ -206,7 +206,7 @@ Static technical labels, explanatory copy and chapter numbers should read as inf
 - **Technical disclosures.** Use a native summary in Inter at 1rem and 600, with a 56px minimum height. Let wrapped labels grow. Center the geometric marker and keep the horizontal stroke fixed. Provide a named, focusable scrolling region for wide evidence. Enter and Space operate the summary. Keep the result and its interpretation accessible outside optional implementation detail.
 - **Video.** Keep the central Showcase play affordance separate from the local video controls. The [local player](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/home-preview.mjs) uses a 44px circular button at the lower right, outside the homepage project link. Kinetica previews are muted and can start at 50% visibility. Pause offscreen and in a hidden tab. Honor manual pause, keep the poster after blocked playback and wait for deliberate play under reduced motion. The [Showcase](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/external-video.mjs) loads on activation.
 
-**Assembly.** Keep a separate playback bar below the film. The selected film has a 2px Accent underline. Stage numbers change from Muted to Accent with the selected title. The title gains a 0.028em stroke while the description stays Muted. Leave the number’s stroke unchanged. Use `aria-pressed` for both choices. Fit the left rule to the actual row height with 12px clear at each end, 3px wide in the single list and 2px in the compact grid. Prepare the second poster at low priority. Load video on demand.
+**Assembly.** Keep a separate playback bar below the film. The film tabs and stage list use Content Selection. A 2px Accent underline identifies the selected film. The list marks the current playback stage or the position chosen by the viewer. Stage numbers change from Muted to Accent with the selected title. The title gains a 0.028em stroke while the description stays Muted. Leave the number’s stroke unchanged. Use `aria-pressed` for both choices. Fit the left rule to the actual row height with 12px clear at each end, 3px wide in the single list and 2px in the compact grid. Prepare the second poster at low priority. Load video on demand.
 
 **Application-specific tool behavior.** Persistent modes and selected items can use a filled surface, edge and icon. Compact controls and tabular values leave space for the working view. Keep controls grouped by task and retain feedback for keyboard operation. A tool's selection fill is too strong for the Portfolio's ordinary navigation.
 
@@ -225,13 +225,23 @@ Keep the text color through all states. Keyboard focus alone leaves the fill unc
 
 The header and both case studies use the same [navigation markup](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Scripts/render.mjs). On Paper, use Ink at 600. Keep visible text at 600 when current and apply Accent with a 0.026em text stroke and no underline. Reserve the bold width with a hidden 700-weight copy of the label in the same grid cell. Keep one accessible link name and prevent neighboring links from shifting.
 
-Hover and `:focus-visible` turn other links Accent and darken the current link to `#0C4862`. Retain a 3px Accent keyboard outline with a 6px offset in the header and zero offset in the contents bars. Links are at least 44px high. Header links are also at least 44px wide.
+Hover and `:focus-visible` turn other links Accent and darken the current link to `#0C4862`. Retain a 3px Accent keyboard outline with a 6px offset in the header and zero offset in case study bars. Header and case study links are at least 44px high. Header links are also at least 44px wide.
 
 **Main navigation.** The homepage tracks Work, Notes, About and Contact with `aria-current="location"`, starting with Work. Follow the last section to reach the viewport midpoint, even under reduced motion. At the bottom, honor a visible requested destination or default to Contact. Child pages mark their parent with `aria-current="true"`. Both case studies belong to Work, the archive and articles to Notes, and the authorship statement to About. The 404 page has no current item.
 
-**Notes contents.** On wide article pages the side rail sticks 22px from the top. Links use Muted at 0.94rem and weight 400, with Accent on hover and keyboard focus. They jump to sections without a tracked chapter state. The rail disappears at 850px and below.
+#### Notes contents
 
-**Case study sections.** Give the chapter navigation its own “Case study sections” label and use native fragment links. The [reading position tracker](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/case-contents.mjs) updates the chapter independently of the header. Preserve keyboard focus and native history navigation.
+**Application-specific · Current Location Navigation.** In Development Notes, the header marks Notes and the left rail tracks the section being read. Use native fragment links in a navigation landmark labeled “Article contents”. At most one link has `aria-current="location"`. Before the first section, the rail may have no current link.
+
+- **Layout.** Keep the rail sticky at 22px from the top, with a maximum height of `calc(100vh - 44px)`. Scroll the rail independently to reveal the current link without moving the article or taking focus. Exclude its height from the article’s anchor offset. Hide the rail at 850px and below.
+- **Type.** Set links in Inter at 0.94rem, weight 400 and line height 1.42, with Muted text on Paper. The current link uses Accent and the shared 0.026em text stroke. Keep size, weight, glyph widths and line breaks stable. Let long labels wrap. Use no hidden bold copy, underline, side rule, arrow, fill, dot or progress bar.
+- **Feedback.** On hover or keyboard focus, use Accent for other links and `#0C4862` for the current link. Keep the visible focus outline and leave the background unchanged. Use the standard 120ms ease-out color transition. Case study bars change color immediately.
+- **Tracking.** As the reader scrolls, mark the last heading to reach 22% of the viewport height from the top, capped at 160px in the Portfolio. When sections share the final scroll position, keep the explicit fragment target if its heading remains at or below the top scroll padding. Otherwise mark the last section at the bottom.
+- **Navigation.** On click or keyboard activation, mark the destination immediately and hold it through the [anchor scroll](#web-motion). Skip intermediate highlights. Resume tracking on arrival or interruption. Honor direct links, reloads and Back or Forward navigation. Reduced motion keeps tracking active and skips animated travel and color transitions.
+
+#### Case study sections
+
+Give the chapter navigation its own “Case study sections” label and use native fragment links. The [reading position tracker](https://github.com/Dull-Pigeon/Technical-Art-Portfolio/blob/main/Dist/case-contents.mjs) updates the chapter independently of the header. Preserve keyboard focus and native history navigation.
 
 - **Reading position.** Set `aria-current="location"` on at most one chapter. Use the last chapter or linked subsection whose top has reached the scroll padding, allowing 1px for rounding. At the page bottom use the final boundary. Include linked subsections such as [Wall Kit](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#wall-kit). Clear the selection before the first chapter and in unlisted sections such as [Reflection](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/confluence/#reflection).
 - **Surface.** Confluence keeps a Paper bar. Kinetica uses Panel only while [Comparisons](https://dull-pigeon.github.io/Technical-Art-Portfolio/projects/kinetica/#comparisons) lies under the sticky bar’s midpoint. Elsewhere it uses Paper. On Panel use Accent Strong for the current item and for other links on hover or keyboard focus. The current link still darkens to `#0C4862` on hover or keyboard focus. Update chapter colors immediately.
@@ -248,7 +258,7 @@ Hover and `:focus-visible` turn other links Accent and darken the current link t
 
 | Interaction | Timing | Behavior |
 | --- | --- | --- |
-| Links and buttons | 120ms | Ease colors out. Press immediately. Chapter navigation changes color immediately. On fine pointers, hovering a project cover emphasizes its title and hovering the title outlines the cover. Keep both stationary. |
+| Links and buttons | 120ms | Ease colors out. Press immediately. Notes contents links use this transition. Case study contents bars change color immediately. On fine pointers, hovering a project cover emphasizes its title and hovering the title outlines the cover. Keep both stationary. |
 | Disclosure | 120 / 180ms | Fade and scale the vertical stroke over 120ms. Fade short content and adjust its height together over 180ms. Open large graphs directly. Retain native disclosure where interpolation is unavailable. |
 | Film change | 180ms | Fade the outgoing frame and move the underline, fading it if the labels wrap onto separate rows. |
 | Stage descriptions | 180ms total | Fade out over 80ms. Start the 110ms incoming fade at 70ms. Keep separators steady. |
